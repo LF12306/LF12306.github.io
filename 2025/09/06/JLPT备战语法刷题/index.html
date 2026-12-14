@@ -1,0 +1,1130 @@
+<!DOCTYPE html><html lang="Zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>JLPT备战语法刷题 | 夜雕の博客</title><meta name="author" content="夜雕"><meta name="copyright" content="夜雕"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="请先把提示词和划了重点的复习资料喂给AI生成代码使用教程每次生成前记得修改随机种子随便乱填就行，让ai生成不一样的题目或者每次刷新一下页面，我做了随机生成种子的功能 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JLPT备战语法刷题">
+<meta property="og:url" content="https://blog.yediao.dpdns.org/2025/09/06/JLPT%E5%A4%87%E6%88%98%E8%AF%AD%E6%B3%95%E5%88%B7%E9%A2%98/index.html">
+<meta property="og:site_name" content="夜雕の博客">
+<meta property="og:description" content="请先把提示词和划了重点的复习资料喂给AI生成代码使用教程每次生成前记得修改随机种子随便乱填就行，让ai生成不一样的题目或者每次刷新一下页面，我做了随机生成种子的功能 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.yediao.dpdns.org/img/s1.png">
+<meta property="article:published_time" content="2025-09-06T13:06:25.000Z">
+<meta property="article:modified_time" content="2026-12-10T17:19:40.293Z">
+<meta property="article:author" content="夜雕">
+<meta property="article:tag" content="代码相关">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="技术分享">
+<meta property="article:tag" content="日语">
+<meta property="article:tag" content="语言学习">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.yediao.dpdns.org/img/s1.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "JLPT备战语法刷题",
+  "url": "https://blog.yediao.dpdns.org/2025/09/06/JLPT%E5%A4%87%E6%88%98%E8%AF%AD%E6%B3%95%E5%88%B7%E9%A2%98/",
+  "image": "https://blog.yediao.dpdns.org/img/s1.png",
+  "datePublished": "2025-09-06T13:06:25.000Z",
+  "dateModified": "2026-12-10T17:19:40.293Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "夜雕",
+      "url": "https://blog.yediao.dpdns.org"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/tennouji.ico"><link rel="canonical" href="https://blog.yediao.dpdns.org/2025/09/06/JLPT%E5%A4%87%E6%88%98%E8%AF%AD%E6%B3%95%E5%88%B7%E9%A2%98/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//static.cloudflareinsights.com"/><link rel="preconnect" href="https://busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script defer="defer" data-pjax="data-pjax" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;e6846ba78c4943cdaff5d550767755b5&quot;}"></script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":200,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More',
+    errorText: 'Failed to load gallery'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'JLPT备战语法刷题',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/wave.css?1"><link rel="stylesheet" href="/css/font.css"><link rel="stylesheet" href="/css/fa-shake.css"><link rel="stylesheet" href="/css/heimu.css"><link rel="stylesheet" href="/css/currency.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/%E8%83%8C%E6%99%AF.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/%E8%99%B9%E5%92%B2.ico" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">46</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/bg.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/%E8%99%B9%E5%92%B2.ico" alt="Logo"><span class="site-name">夜雕の博客</span></a><a class="nav-page-title" href="/"><span class="site-name">JLPT备战语法刷题</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">JLPT备战语法刷题</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2025-09-06T13:06:25.000Z" title="Created 2025-09-06 22:06:25">2025-09-06</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-10T17:19:40.293Z" title="Updated 2026-12-11 02:19:40">2026-12-11</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">7905</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>37 mins</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="请先把提示词和划了重点的复习资料喂给AI生成代码"><a href="#请先把提示词和划了重点的复习资料喂给AI生成代码" class="headerlink" title="请先把提示词和划了重点的复习资料喂给AI生成代码"></a>请先把提示词和划了重点的复习资料喂给AI生成代码</h2><h1 id="使用教程"><a href="#使用教程" class="headerlink" title="使用教程"></a><a href="https://blog.yediao.dpdns.org/2025/06/21/%E5%9C%A8%E7%BA%BFAI%E5%88%B7%E9%A2%98%E8%BE%85%E5%8A%A9%E5%A4%8D%E4%B9%A0%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B">使用教程</a></h1><h1 id="每次生成前记得修改随机种子"><a href="#每次生成前记得修改随机种子" class="headerlink" title="每次生成前记得修改随机种子"></a>每次生成前记得修改随机种子</h1><p>随便乱填就行，让ai生成不一样的题目<br>或者每次刷新一下页面，我做了随机生成种子的功能</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br><span class="line">247</span><br><span class="line">248</span><br><span class="line">249</span><br><span class="line">250</span><br><span class="line">251</span><br><span class="line">252</span><br><span class="line">253</span><br><span class="line">254</span><br><span class="line">255</span><br><span class="line">256</span><br><span class="line">257</span><br><span class="line">258</span><br><span class="line">259</span><br><span class="line">260</span><br><span class="line">261</span><br><span class="line">262</span><br><span class="line">263</span><br><span class="line">264</span><br><span class="line">265</span><br><span class="line">266</span><br><span class="line">267</span><br><span class="line">268</span><br><span class="line">269</span><br><span class="line">270</span><br><span class="line">271</span><br><span class="line">272</span><br><span class="line">273</span><br><span class="line">274</span><br><span class="line">275</span><br><span class="line">276</span><br><span class="line">277</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"># AI出题指令 </span><br><span class="line"></span><br><span class="line"> ## 核心任务 </span><br><span class="line"> 模仿以下HTML格式，从复习资料中抽取随机的语法知识，生成知识点不重复的单选题、词汇题各20道。（#可以选择语法单选题、排序题、词汇题）</span><br><span class="line"></span><br><span class="line"> ## 生成规则 (请每次修改此处以确保题目多样性，每次都请根据随机种子随机获取文件中不同章节的知识点，再生成完全不一样的题目) </span><br><span class="line"> 1.  **随机种子**: 本次生成的随机种子是 [[RANDOM_SEED_PLACEHOLDER]]（#可以使用任何数字字母或汉字）。</span><br><span class="line"> 2.  **出题侧重点**: 本次请侧重于 [JLPT的考试风格，题干至少要超过100字] 进行出题。 </span><br><span class="line"> 3.  **题目难度与角度**: 请将题目难度设定为 [中等和困难]（#可以选择 简单 中等 困难 ）。 </span><br><span class="line"> 4.  **排除的知识点**: 请避免生成与 [暂无] 相关的题目。 </span><br><span class="line"> 5.  **每道题给出翻译**: 请给出每道题的句意以便于理解，译文禁止出现在题干里。</span><br><span class="line"> 6.  **汇总该次输出所涉及到的语法或单词**：请以html示例代码最末端的“本次所考知识点”为模板，将本次输出的考点全部汇总，方便后续排除已掌握的知识点</span><br><span class="line"> 7.  **本次语法点**：[random-grammar]</span><br><span class="line"></span><br><span class="line"> ## 输出要求 </span><br><span class="line"> - 题干要严格根据随机种子进行随意输出，不能过度使用已有的考试题目，必须根据随机种子进行原创，原创的题干内容是自由不受限制的，只与随机种子对应。 </span><br><span class="line"> - data-answer内为正确答案，data-explanation内为答案解析，两者都为中文。  </span><br><span class="line"> - 答案解析内的引号必须使用中文引号 `“”`，以避免破坏HTML结构。 </span><br><span class="line"> - 必须严格根据复习文件内容出题，并严格套用下方提供的HTML代码样式。 </span><br><span class="line"> - 不可以生成任何多余的代码或解释性文字，直接输出完整的HTML代码块。 </span><br><span class="line"> - 注意输出格式，用```HTML代码块```的格式框起来。</span><br><span class="line"> - 注意答案使用换行符&lt;br&gt;。</span><br><span class="line"> - 禁止与示例代码的知识点重复。</span><br><span class="line"> - 输出内容必须完整且是符合日语语法的，不可以有缺漏，输出html代码前必须将题目检查一遍。</span><br><span class="line"></span><br><span class="line"> ## HTML格式模板 </span><br><span class="line">&lt;div class=&quot;section&quot;&gt;</span><br><span class="line"></span><br><span class="line">&lt;h2 class=&quot;section-title&quot;&gt;单项选择题 (每题1分)&lt;/h2&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- (简单难度示例) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;B&quot; data-explanation=&quot;答案：B。&lt;br&gt;</span><br><span class="line">【解析】「～てからでないと」表示“如果不先做完前面的事，就不能……”的条件关系，后面通常跟否定形式。&lt;br&gt;</span><br><span class="line">选项A是意志形，选项C是肯定形式，都不符合。&lt;br&gt;</span><br><span class="line">选项D虽然是否定，但“不能决定”比“不决定”更符合逻辑。&lt;br&gt;</span><br><span class="line">【译文】如果不和家人商量好，就无法决定是否要买这个房子。&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;2.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;この家を買うかどうかは、家族でよく話し合ってからでないと（  ）。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q2&quot; id=&quot;q2a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q2a&quot;&gt;決めよう&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q2&quot; id=&quot;q2b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q2b&quot;&gt;決められない&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q2&quot; id=&quot;q2c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q2c&quot;&gt;決める&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q2&quot; id=&quot;q2d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q2d&quot;&gt;決めない&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">    &lt;!-- (中等难度示例，语法的用法会比较相近) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;答案：B&lt;br&gt;</span><br><span class="line">【解析】四个选项均表示“无法……”“不能……”。&lt;br&gt;</span><br><span class="line">选项A「行き得ない」，「得ない」接在一般动词后时表示“没有……的可能性”。&lt;br&gt;</span><br><span class="line">选项C「行きかねる」，「かねる」一般用于自己可以办到，但不愿意去做的事情，而本句中无法去是因为客观条件原因。&lt;br&gt;</span><br><span class="line">选项D「行きがたい」，「がたい」强调的是自己的感觉和此事没有可行性。&lt;br&gt;</span><br><span class="line">只有选项B「行けない」直接用动词可能形的否定表示“无法去”，所以是正确答案。&lt;br&gt;</span><br><span class="line">【译文】今天这天气是没法儿去远足了。&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;もう少し早く家を出れば、電車に間に合った（  ）。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;行き得ない&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;行けない&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;行きかねる&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;行きがたい&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- (困难难度示例，语法的用法会非常相近，非常难区分) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;答案：选A&lt;br&gt;</span><br><span class="line">【解析】&lt;br&gt;</span><br><span class="line">选项2表示“即使在靠近但也不过……”，有台风即使靠近了危害也不大的语气；&lt;br&gt;</span><br><span class="line">选项3表示“虽然台风在靠近……”，后半句的主语也应该是台风；&lt;br&gt;</span><br><span class="line">选项4表示“一边……一边……”，或是动作的持续。&lt;br&gt;</span><br><span class="line">只有选项1「近づいているにもかかわらず」能表达“尽管正在靠近，但不管这个事情，庙会还是继续”的意思，所以是正确答案。&lt;br&gt;</span><br><span class="line">【译文】尽管台风正在靠近，但庙会活动还在继续进行。&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;台風が（　）、祭りは続けられている。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;近づいているにもかかわらず&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;近づいているといっても&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;近づきながらも&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;近づきつつ&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- (排序题示例，以多段短语的语法排列为考点，请注意：生成题目时先生成完整的句子，再把句子有语法点的部分根据JLPT的考察方式切割成四段，其中的★是该题的考察对象，本题也是选择题，不要因为1234就忽视了生成input的ABCD。) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;正解：4&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【译文】他在这部电影里，以其扎实的演技将单纯而笨拙的主人公完美地表演了出来。&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【解析】正确顺序：2-1-4-3&lt;br&gt;</span><br><span class="line">“見事なまでに”为惯用表达，表示“完全地，近乎完美地”，故3放最后一空。題目中“不器用な”后面应该接名词，1后面应该也要接名词，根据句意，2放在第一空，1，4放一起。&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;彼はこの映画で、純粋で不器用な（）（）（★）（） までに演じきった。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;1.その確かな&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;2.主人公を&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;3.見事な&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;4.表現力で&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- (词汇题示例1，以词汇的读音为主要考点，选项全为假名，！*ai请注意：如果单词为假名就不可以出读音题，否则会导致读音和单词一样*！) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;正解：3&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【译文】队伍选手都敬仰教练。&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【解析】&lt;br&gt;</span><br><span class="line">1.労わる（いたわる）：慰劳，安慰；同情。部下を労わる。慰劳部下。&lt;br&gt;</span><br><span class="line">2.敬う（うやまう）：尊敬。先生を敬う。尊敬老师&lt;br&gt;</span><br><span class="line">3.慕う（したう）：爱慕，怀念；敬慕，敬仰。母国を慕う。怀念祖国。&lt;br&gt;</span><br><span class="line">4.庇う（かばう）：庇护；保护。過失を庇う。包庇过错。&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;チームの多くの選手が監督を「慕って」いるようだ。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;1. いたわって&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;2. うやまって&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;3. したって&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;4. かばって&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">    &lt;!-- (词汇题示例2，重点考察词汇的用法，题型有两种：选项全是汉字或选项全是假名，但都是考用法) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;正解：3&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【译文】要使用这个系统的话，必须要用连接着网络的电脑。&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【解析】&lt;br&gt;</span><br><span class="line">1.到達（とうたつ）：到达&lt;br&gt;</span><br><span class="line">2.付属（ふぞく）：附属&lt;br&gt;</span><br><span class="line">3.接続（せつぞく）：连接、接续&lt;br&gt;</span><br><span class="line">4.密着（みっちゃく）：紧贴&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;このシステムを利用するには、インターネットに（　　）しているパソコンが必要です。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;1. 到達&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;2. 付属&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;3. 接続&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;4. 密着&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">    &lt;!-- (词汇题示例3，重点考察词汇的用法，题型有两种：选项全是汉字或选项全是假名，但都是考用法。以下为考察该词在句中是否合适) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;正解：2&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【译文】议会为了盘活城镇经济，决定招揽一些工厂。&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【解析】&lt;br&gt;</span><br><span class="line">誘致：招徕，招揽，吸引&lt;br&gt;</span><br><span class="line">1.应该用：誘導（ゆうどう）：引导，诱导，导航&lt;br&gt;</span><br><span class="line">3.应该用：募集（ぼしゅう）：募集；征募；招募。&lt;br&gt;</span><br><span class="line">4.应该用：導入（どうにゅう）：导入，引进，引入，输入。</span><br><span class="line">&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;駐車場で、係員が車を何台も誘致している&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;議会は町の経済を活性化させるために、工場を誘致することを決めた。&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;人材が不足しているため、今年は100人以上の新入社員を誘致した。&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;あの学校は新しい教授方法を誘致したことで、人々の関心を集めている。&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">    &lt;!-- (词汇题示例4，重点考察词汇的意思，题型有两种：选项全是汉字或选项全是假名，但都是考意思。考察方式为同义替换) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;正解：2&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【译文】如果车站前建大型超市的话就没办法了&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【解析】&lt;br&gt;</span><br><span class="line">1.大歓迎だ：非常欢迎&lt;br&gt;</span><br><span class="line">2.どうしようもない：没办法，只能放弃&lt;br&gt;</span><br><span class="line">3.ぜひ働きたい：特别想（在那里）工作&lt;br&gt;</span><br><span class="line">4.驚きだ：惊讶&lt;br&gt;</span><br><span class="line">&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;駅前に巨大スーパーができたら「お手上げ」だ。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;大歓迎&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;どうしようもない&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;ぜひ働きたい&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;驚きだ&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- (词汇题示例5，以词汇的读音为主要考点，选项全为假名。从词汇文件中获取词汇时排除没有读音的词汇。) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;正解：1&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【译文】比想象中还要险峻。&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【解析】&lt;br&gt;</span><br><span class="line">1．けわしい（険しい）：险峻，陡峭&lt;br&gt;</span><br><span class="line">2．まぶしい（眩しい）：晃眼、耀眼，目眩&lt;br&gt;</span><br><span class="line">3．おそろしい（恐ろしい）：可怕、惊人&lt;br&gt;</span><br><span class="line">4．はげしい（激しい·烈しい）：激烈，强烈，猛烈&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;思った以上「険しかった」。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;1. けわしかった&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;2. まぶしかった&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;3. おそろしかった&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;4. はげしかった&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- (词汇题示例5，以词汇容易混淆的读音为主要考点，选项全为假名。从词汇文件中获取词汇时排除没有读音的词汇。) --&gt;</span><br><span class="line">&lt;div class=&quot;question&quot; data-type=&quot;choice&quot; data-answer=&quot;C&quot; data-explanation=&quot;正解：2&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【译文】新社长表示要延续以往的经营方针。&lt;br&gt;</span><br><span class="line"></span><br><span class="line">【解析】&lt;br&gt;</span><br><span class="line">1. とうしょう（凍傷）：冻伤&lt;br&gt;</span><br><span class="line">2. とうしゅう （踏襲）：承袭，继承&lt;br&gt;</span><br><span class="line">3. としょう（渡渉）：徒涉，跋涉&lt;br&gt;</span><br><span class="line">4. 干扰项&lt;br&gt;</span><br><span class="line">&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-header&quot;&gt;</span><br><span class="line">&lt;div class=&quot;question-number&quot;&gt;1.&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-score&quot;&gt;1分&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;question-text&quot;&gt;新社長は、これまでの経営方針を「踏襲」すると述べた。。&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;options&quot;&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1a&quot; value=&quot;A&quot;&gt;&lt;label for=&quot;q1a&quot;&gt;1. とうしょう&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1b&quot; value=&quot;B&quot;&gt;&lt;label for=&quot;q1b&quot;&gt;2. とうしゅう&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1c&quot; value=&quot;C&quot;&gt;&lt;label for=&quot;q1c&quot;&gt;3. としょう&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; id=&quot;q1d&quot; value=&quot;D&quot;&gt;&lt;label for=&quot;q1d&quot;&gt;4. としゅう&lt;/label&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;div class=&quot;feedback&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">&lt;h2 class=&quot;section-title&quot;&gt;本次所考知识点&lt;/h2&gt;</span><br><span class="line">&lt;div class=&quot;knowledge-summary&quot; style=&quot;padding: 15px; background-color: #f9f9f9; border: 1px solid #eee; border-radius: 5px; margin-top: 20px;&quot;&gt;</span><br><span class="line">  &lt;p&gt;&lt;strong&gt;本次考察的知识点汇总如下：&lt;/strong&gt;&lt;/p&gt;</span><br><span class="line">  &lt;ul&gt;</span><br><span class="line">    &lt;li&gt;【语法】[此处自动汇总语法点]&lt;/li&gt; &lt;!-- 例如输出样式：～てからでないと、～にもかかわらず等 --&gt;</span><br><span class="line">    &lt;li&gt;【词汇】[此处自动汇总词汇]&lt;/li&gt; &lt;!-- 例如输出样式：慕う、接続、踏襲 等 --&gt;</span><br><span class="line">    &lt;/ul&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br></pre></td></tr></table></figure>
+<h1 id="本人不对AI生成的题目负责，AI生成的题目只能辅助复习，不能保证考试会考"><a href="#本人不对AI生成的题目负责，AI生成的题目只能辅助复习，不能保证考试会考" class="headerlink" title="本人不对AI生成的题目负责，AI生成的题目只能辅助复习，不能保证考试会考"></a><em><strong>本人不对AI生成的题目负责，AI生成的题目只能辅助复习，不能保证考试会考</strong></em></h1><h1 id="直接把下面链接里的复习资料文件喂给ai"><a href="#直接把下面链接里的复习资料文件喂给ai" class="headerlink" title="直接把下面链接里的复习资料文件喂给ai"></a>直接把下面链接里的复习资料文件喂给ai</h1><h2 id="下载N1词汇"><a href="#下载N1词汇" class="headerlink" title="下载N1词汇"></a><a href="/files/N1词汇.xlsx" download="N1词汇.xlsx">下载N1词汇</a></h2><h2 id="下载N1语法知识点文件"><a href="#下载N1语法知识点文件" class="headerlink" title="下载N1语法知识点文件"></a><a href="/files/N1语法.md" download="N1语法.md">下载N1语法知识点文件</a></h2><h2 id="下载N2词汇"><a href="#下载N2词汇" class="headerlink" title="下载N2词汇"></a><a href="/files/N2词汇.xlsx" download="N2词汇.xlsx">下载N2词汇</a></h2><h2 id="下载N2语法知识点文件"><a href="#下载N2语法知识点文件" class="headerlink" title="下载N2语法知识点文件"></a><a href="/files/N2语法.md" download="N2语法.md">下载N2语法知识点文件</a></h2><h2 id="再把代码复制进下面的题目生成框里"><a href="#再把代码复制进下面的题目生成框里" class="headerlink" title="再把代码复制进下面的题目生成框里"></a>再把代码复制进下面的题目生成框里</h2>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" type="text/css" href="/css/exam-question.css" />
+  <style>
+    #input-area {
+      margin: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      font-size: 14px;
+      padding: 10px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    green-button {
+      margin-top: 10px;
+      padding: 10px 24px;
+      font-size: 16px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    green-button:hover {
+      background-color: #45a049;
+    }
+    
+    #exam-content {
+      margin: 20px;
+    }
+    .check-multi-button {
+      margin-top: 8px;
+      padding: 6px 14px;
+      font-size: 14px;
+      background-color: #3a82f7;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .check-multi-button:hover {
+      background-color: #2e6ed0;
+    }
+  </style>
+</head>
+<body>
+  <div id="input-area">
+    <h3>粘贴 HTML 试题内容：</h3>
+    <textarea id="html-input" placeholder="请将 HTML 代码粘贴到这里..."></textarea>
+    <br />
+    <green-button onclick="loadQuestions()">确定</green-button>
+  </div>
+
+  <div id="exam-content"></div>
+<div style="text-align: center; margin: 30px;">
+  <green-button onclick="submitAnswers()" style="padding: 12px 24px; font-size: 16px; background-color: #2196f3; color: white; border: none; border-radius: 6px; cursor: pointer;">
+    查看得分
+  </green-button>
+</div>
+
+<div id="results" style="display: none; margin: 30px; text-align: center;">
+  <h3>得分结果</h3>
+  <div style="font-size: 18px; margin: 10px 0;">
+    您的得分：<span id="score" style="font-weight: bold;"></span> 分
+  </div>
+  <div style="width: 80%; margin: 10px auto; background: #ddd; height: 20px; border-radius: 10px;">
+    <div id="progressBar" style="height: 20px; background: #4caf50; border-radius: 10px; width: 0%; transition: width 0.5s;"></div>
+  </div>
+  <div id="resultDetails" style="margin-top: 10px; color: #555;"></div>
+</div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+  /**
+   * 🌐 超复杂随机种子生成算法
+   * 基于时间戳 + 随机扰动 + 多层位运算混合 + Base64/36 编码
+   */
+  function generateUltraComplexSeed() {
+    const now = new Date();
+    const timeStr = [
+      now.getFullYear(),
+      (now.getMonth() + 1).toString().padStart(2, '0'),
+      now.getDate().toString().padStart(2, '0'),
+      now.getHours().toString().padStart(2, '0'),
+      now.getMinutes().toString().padStart(2, '0'),
+      now.getSeconds().toString().padStart(2, '0'),
+      now.getMilliseconds().toString().padStart(3, '0')
+    ].join('');
+
+    // 随机扰动部分
+    const rand = () => Math.floor(Math.random() * 1e9).toString(36);
+    const randomPart = rand() + rand();
+
+    // 基础混合
+    let mixed = (timeStr + randomPart)
+      .split('')
+      .map((c, i) => String.fromCharCode((c.charCodeAt(0) + i * 13) % 126))
+      .join('');
+
+    // 第一轮哈希：乘以质数并异或
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < mixed.length; i++) {
+      hash ^= mixed.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193);
+    }
+
+    // 第二轮：混合时间与随机扰动位移
+    let xorMix = hash ^ parseInt(timeStr.slice(-6)) ^ (Math.random() * 0xffffffff);
+    xorMix = (xorMix * 2654435761) >>> 0; // 黄金比例哈希扩散
+
+    // 第三轮：再随机拼接并反转编码
+    const salt = Math.random().toString(36).substring(2, 12);
+    let encoded = btoa((xorMix.toString(36) + salt + randomPart).split('').reverse().join(''));
+
+    // 最后输出：Base64 与 Base36 混合再大写
+    const finalSeed = (encoded + xorMix.toString(36)).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    return finalSeed.substring(0, 48); // 固定长度
+  }
+
+  const ultraSeed = generateUltraComplexSeed();
+  const placeholder = '[RANDOM_SEED_PLACEHOLDER]';
+  const grammarPlaceholder = '[random-grammar]';
+
+  const grammarMapping = {
+  "1": {"level": "N1", "lesson": "1-1", "grammar": "~ が早いか"},
+  "2": {"level": "N1", "lesson": "1-2", "grammar": "~ や・ ~ や否や"},
+  "3": {"level": "N1", "lesson": "1-3", "grammar": "~ なり"},
+  "4": {"level": "N1", "lesson": "1-4", "grammar": "~ そばから"},
+  "5": {"level": "N1", "lesson": "1-5", "grammar": "~ てからというもの（は）"},
+  "6": {"level": "N1", "lesson": "1-6", "grammar": "~ にあって"},
+  "7": {"level": "N1", "lesson": "2-1", "grammar": "~ を皮切りに（して）・ ~ を皮切りとして"},
+  "8": {"level": "N1", "lesson": "2-2", "grammar": "~ に至るまで"},
+  "9": {"level": "N1", "lesson": "2-3", "grammar": "~ を限りに"},
+  "10": {"level": "N1", "lesson": "2-4", "grammar": "~ をもって"},
+  "11": {"level": "N1", "lesson": "2-5", "grammar": "~ といったところだ"},
+  "12": {"level": "N1", "lesson": "3-1", "grammar": "~ をおいて"},
+  "13": {"level": "N1", "lesson": "3-2", "grammar": "~ ならでは"},
+  "14": {"level": "N1", "lesson": "3-3", "grammar": "~ にとどまらず"},
+  "15": {"level": "N1", "lesson": "3-4", "grammar": "~ はおろか"},
+  "16": {"level": "N1", "lesson": "3-5", "grammar": "~ もさることながら"},
+  "17": {"level": "N1", "lesson": "4-1", "grammar": "~ なり…なり"},
+  "18": {"level": "N1", "lesson": "4-2", "grammar": "~ といわず…といわず"},
+  "19": {"level": "N1", "lesson": "4-3", "grammar": "~ であれ…であれ・ ~ であろうと…であろうと"},
+  "20": {"level": "N1", "lesson": "4-4", "grammar": "~ といい…といい"},
+  "21": {"level": "N1", "lesson": "5-1", "grammar": "~ いかんだ"},
+  "22": {"level": "N1", "lesson": "5-2", "grammar": "~ いかんにかかわらず・ ~ いかんによらず・ ~ いかんを問わず"},
+  "23": {"level": "N1", "lesson": "5-3", "grammar": "~ をものともせず（に）"},
+  "24": {"level": "N1", "lesson": "5-4", "grammar": "~ をよそに"},
+  "25": {"level": "N1", "lesson": "5-5", "grammar": "~ ならいざしらず"},
+  "26": {"level": "N1", "lesson": "6-1", "grammar": "~ んばかりだ"},
+  "27": {"level": "N1", "lesson": "6-2", "grammar": "~ とばかり（に）"},
+  "28": {"level": "N1", "lesson": "6-3", "grammar": "~ ともなく・ ~ ともなしに"},
+  "29": {"level": "N1", "lesson": "6-4", "grammar": "~ ながらに（して）"},
+  "30": {"level": "N1", "lesson": "6-5", "grammar": "~ きらいがある"},
+  "31": {"level": "N1", "lesson": "7-1", "grammar": "~ がてら"},
+  "32": {"level": "N1", "lesson": "7-2", "grammar": "~ かたがた"},
+  "33": {"level": "N1", "lesson": "7-3", "grammar": "~ かたわら"},
+  "34": {"level": "N1", "lesson": "8-1", "grammar": "~ ところを"},
+  "35": {"level": "N1", "lesson": "8-2", "grammar": "~ ものを"},
+  "36": {"level": "N1", "lesson": "8-3", "grammar": "~ とはいえ"},
+  "37": {"level": "N1", "lesson": "8-4", "grammar": "~ といえども"},
+  "38": {"level": "N1", "lesson": "8-5", "grammar": "~ と思いきや"},
+  "39": {"level": "N1", "lesson": "9-1", "grammar": "~ とあれば"},
+  "40": {"level": "N1", "lesson": "9-2", "grammar": "~ たら最後・ ~ たが最後"},
+  "41": {"level": "N1", "lesson": "9-3", "grammar": "~ ようでは"},
+  "42": {"level": "N1", "lesson": "9-4", "grammar": "~ なしに（は）・ ~ なしでは・ ~ なくして（は）"},
+  "43": {"level": "N1", "lesson": "9-5", "grammar": "~ くらいなら"},
+  "44": {"level": "N1", "lesson": "10-1", "grammar": "~ ようと・ ~ ようが"},
+  "45": {"level": "N1", "lesson": "10-2", "grammar": "~ ようと ~ まいと・ ~ ようが ~ まいが"},
+  "46": {"level": "N1", "lesson": "10-3", "grammar": "~ であれ・ ~ であろうと"},
+  "47": {"level": "N1", "lesson": "10-4", "grammar": "~ たところで"},
+  "48": {"level": "N1", "lesson": "10-5", "grammar": "~ ば ~ で・ ~ なら ~ で・ ~ たら ~ たで"},
+  "49": {"level": "N1", "lesson": "11-1", "grammar": "~ べく"},
+  "50": {"level": "N1", "lesson": "11-2", "grammar": "~ んがため（に）"},
+  "51": {"level": "N1", "lesson": "11-3", "grammar": "～をもって"},
+  "52": {"level": "N1", "lesson": "12-1", "grammar": "～ばこそ"},
+  "53": {"level": "N1", "lesson": "12-2", "grammar": "～とあって"},
+  "54": {"level": "N1", "lesson": "12-3", "grammar": "～ではあるまいし"},
+  "55": {"level": "N1", "lesson": "12-4", "grammar": "～手前"},
+  "56": {"level": "N1", "lesson": "12-5", "grammar": "～ゆえ（に）"},
+  "57": {"level": "N1", "lesson": "13-1", "grammar": "～にかたくない"},
+  "58": {"level": "N1", "lesson": "13-2", "grammar": "～に～ない・～（よ）うにも～ない"},
+  "59": {"level": "N1", "lesson": "13-3", "grammar": "～べくもない"},
+  "60": {"level": "N1", "lesson": "13-4", "grammar": "～て（は）いられない"},
+  "61": {"level": "N1", "lesson": "13-5", "grammar": "～べからず・～べからざる"},
+  "62": {"level": "N1", "lesson": "13-6", "grammar": "～まじき"},
+  "63": {"level": "N1", "lesson": "14-1", "grammar": "～ときたら"},
+  "64": {"level": "N1", "lesson": "14-2", "grammar": "～ともなると・～ともなれば"},
+  "65": {"level": "N1", "lesson": "14-3", "grammar": "～ともあろう"},
+  "66": {"level": "N1", "lesson": "14-4", "grammar": "～たるもの（は）"},
+  "67": {"level": "N1", "lesson": "14-5", "grammar": "～なりに"},
+  "68": {"level": "N1", "lesson": "15-1", "grammar": "～にひきかえ"},
+  "69": {"level": "N1", "lesson": "15-2", "grammar": "～にもまして"},
+  "70": {"level": "N1", "lesson": "15-3", "grammar": "～ないまでも"},
+  "71": {"level": "N1", "lesson": "16-1", "grammar": "～に至って・～に至っても"},
+  "72": {"level": "N1", "lesson": "16-2", "grammar": "～に至っては"},
+  "73": {"level": "N1", "lesson": "16-3", "grammar": "～始末だ"},
+  "74": {"level": "N1", "lesson": "16-4", "grammar": "～っぱなしだ"},
+  "75": {"level": "N1", "lesson": "17-1", "grammar": "～たりとも…ない"},
+  "76": {"level": "N1", "lesson": "17-2", "grammar": "～すら"},
+  "77": {"level": "N1", "lesson": "17-3", "grammar": "～だに"},
+  "78": {"level": "N1", "lesson": "17-4", "grammar": "～にして"},
+  "79": {"level": "N1", "lesson": "17-5", "grammar": "～あっての"},
+  "80": {"level": "N1", "lesson": "17-6", "grammar": "～からある・～からする・～からの"},
+  "81": {"level": "N1", "lesson": "18-1", "grammar": "～までもない"},
+  "82": {"level": "N1", "lesson": "18-2", "grammar": "～までだ・～までのことだ"},
+  "83": {"level": "N1", "lesson": "18-3", "grammar": "～ばそれまでだ"},
+  "84": {"level": "N1", "lesson": "18-4", "grammar": "～には当たらない"},
+  "85": {"level": "N1", "lesson": "18-5", "grammar": "～でなくてなんだろう（か）"},
+  "86": {"level": "N1", "lesson": "19-1", "grammar": "～に足る"},
+  "87": {"level": "N1", "lesson": "19-2", "grammar": "～に堪える / ~ に堪えない"},
+  "88": {"level": "N1", "lesson": "19-3", "grammar": "～といったらない"},
+  "89": {"level": "N1", "lesson": "19-4", "grammar": "～かぎりだ"},
+  "90": {"level": "N1", "lesson": "19-5", "grammar": "～極まる・～極まりない"},
+  "91": {"level": "N1", "lesson": "19-6", "grammar": "～とは"},
+  "92": {"level": "N1", "lesson": "20-1", "grammar": "~ てやまない"},
+  "93": {"level": "N1", "lesson": "20-2", "grammar": "~ に堪えない"},
+  "94": {"level": "N1", "lesson": "20-3", "grammar": "~ ないではすまない・ ~ ずにはすまない"},
+  "95": {"level": "N1", "lesson": "20-4", "grammar": "~ ないではおかない・ ~ ずにはおかない"},
+  "96": {"level": "N1", "lesson": "20-5", "grammar": "~ を禁じ得ない"},
+  "97": {"level": "N1", "lesson": "20-6", "grammar": "~ を余儀なくされる/ ~ を余儀なくさせる"},
+  "98": {"level": "N1", "lesson": "21-1", "grammar": "～ぐらい・くらい"},
+  "99": {"level": "N1", "lesson": "21-2", "grammar": "～など・～なんか・～なんて"},
+  "100": {"level": "N1", "lesson": "21-3", "grammar": "～まで・～までして・～てまで"},
+  "101": {"level": "N1", "lesson": "21-4", "grammar": "～として～ない"},
+  "102": {"level": "N1", "lesson": "21-5", "grammar": "～さえ"},
+  "103": {"level": "N1", "lesson": "21-6", "grammar": "～てでも"},
+  "104": {"level": "N1", "lesson": "22-1", "grammar": "～とみえる"},
+  "105": {"level": "N1", "lesson": "22-2", "grammar": "～かねない"},
+  "106": {"level": "N1", "lesson": "22-3", "grammar": "～おそれがある"},
+  "107": {"level": "N1", "lesson": "22-4", "grammar": "～まい／～ではあるまいか"},
+  "108": {"level": "N2", "lesson": "1-1", "grammar": "～際（に）"},
+  "109": {"level": "N2", "lesson": "1-2", "grammar": "～に際して・～にあたって"},
+  "110": {"level": "N2", "lesson": "1-3", "grammar": "～たとたん（に）"},
+  "111": {"level": "N2", "lesson": "1-4", "grammar": "～（か）と思うと・～（か）と思ったら"},
+  "112": {"level": "N2", "lesson": "1-5", "grammar": "～か～ないかのうちに"},
+  "113": {"level": "N2", "lesson": "2-1", "grammar": "～最中だ"},
+  "114": {"level": "N2", "lesson": "2-2", "grammar": "～うちに"},
+  "115": {"level": "N2", "lesson": "2-3", "grammar": "～ばかりだ・～一方だ"},
+  "116": {"level": "N2", "lesson": "2-4", "grammar": "～（よ）うとしている"},
+  "117": {"level": "N2", "lesson": "2-5", "grammar": "～つつある"},
+  "118": {"level": "N2", "lesson": "2-6", "grammar": "～つつ"},
+  "119": {"level": "N2", "lesson": "3-1", "grammar": "～てはじめて"},
+  "120": {"level": "N2", "lesson": "3-2", "grammar": "～上（で）"},
+  "121": {"level": "N2", "lesson": "3-3", "grammar": "～次第"},
+  "122": {"level": "N2", "lesson": "3-4", "grammar": "～て以来・～てこのかた"},
+  "123": {"level": "N2", "lesson": "3-5", "grammar": "～てからでないと・～てからでなければ"},
+  "124": {"level": "N2", "lesson": "4-1", "grammar": "～をはじめ（として）"},
+  "125": {"level": "N2", "lesson": "4-2", "grammar": "～からして"},
+  "126": {"level": "N2", "lesson": "4-3", "grammar": "～にわたって"},
+  "127": {"level": "N2", "lesson": "4-4", "grammar": "～を通じて・～を通して"},
+  "128": {"level": "N2", "lesson": "4-5", "grammar": "～限り"},
+  "129": {"level": "N2", "lesson": "4-6", "grammar": "～だけ"},
+  "130": {"level": "N2", "lesson": "5-1", "grammar": "～に限り"},
+  "131": {"level": "N2", "lesson": "5-2", "grammar": "～限り（は）"},
+  "132": {"level": "N2", "lesson": "5-3", "grammar": "～限りでは"},
+  "133": {"level": "N2", "lesson": "5-4", "grammar": "～に限って"},
+  "134": {"level": "N2", "lesson": "6-1", "grammar": "～に限らず"},
+  "135": {"level": "N2", "lesson": "6-2", "grammar": "～のみならず"},
+  "136": {"level": "N2", "lesson": "6-3", "grammar": "～ばかりか"},
+  "137": {"level": "N2", "lesson": "6-4", "grammar": "～はもとより"},
+  "138": {"level": "N2", "lesson": "6-5", "grammar": "～上（に）"},
+  "139": {"level": "N2", "lesson": "7-1", "grammar": "～に関して"},
+  "140": {"level": "N2", "lesson": "7-2", "grammar": "～をめぐって"},
+  "141": {"level": "N2", "lesson": "7-3", "grammar": "～にかけては"},
+  "142": {"level": "N2", "lesson": "7-4", "grammar": "～に対して"},
+  "143": {"level": "N2", "lesson": "7-5", "grammar": "～にこたえて"},
+  "144": {"level": "N2", "lesson": "8-1", "grammar": "～をもとに（して）"},
+  "145": {"level": "N2", "lesson": "8-2", "grammar": "～に基づいて"},
+  "146": {"level": "N2", "lesson": "8-3", "grammar": "～に沿って"},
+  "147": {"level": "N2", "lesson": "8-4", "grammar": "～のもとで・～のもとに"},
+  "148": {"level": "N2", "lesson": "8-5", "grammar": "～向けた"},
+  "149": {"level": "N2", "lesson": "9-1", "grammar": "～につれて・～にしたがって"},
+  "150": {"level": "N2", "lesson": "9-2", "grammar": "～に伴って・～とともに"},
+  "151": {"level": "N2", "lesson": "9-3", "grammar": "～次第だ"},
+  "152": {"level": "N2", "lesson": "9-4", "grammar": "～に応じて"},
+  "153": {"level": "N2", "lesson": "9-5", "grammar": "～につけて"},
+  "154": {"level": "N2", "lesson": "10-1", "grammar": "～やら～やら"},
+  "155": {"level": "N2", "lesson": "10-2", "grammar": "～というか～というか"},
+  "156": {"level": "N2", "lesson": "10-3", "grammar": "～にしても～にしても・～にしろ～にしろ..."},
+  "157": {"level": "N2", "lesson": "10-4", "grammar": "～いった"},
+  "158": {"level": "N2", "lesson": "11-1", "grammar": "～を問わず"},
+  "159": {"level": "N2", "lesson": "11-2", "grammar": "～にかかわりなく・～にかかわらず"},
+  "160": {"level": "N2", "lesson": "11-3", "grammar": "～もかまわず"},
+  "161": {"level": "N2", "lesson": "11-4", "grammar": "～はともかく（として）"},
+  "162": {"level": "N2", "lesson": "11-5", "grammar": "～はさておき"},
+  "163": {"level": "N2", "lesson": "12-1", "grammar": "～わけがない"},
+  "164": {"level": "N2", "lesson": "12-2", "grammar": "～ところではない・～どころか"},
+  "165": {"level": "N2", "lesson": "12-3", "grammar": "～ものか"},
+  "166": {"level": "N2", "lesson": "12-4", "grammar": "～わけではない・～というわけではない"},
+  "167": {"level": "N2", "lesson": "12-5", "grammar": "～というものではない・～というものでもない"},
+  "168": {"level": "N2", "lesson": "13-1", "grammar": "～とは"},
+  "169": {"level": "N2", "lesson": "13-2", "grammar": "～といえば"},
+  "170": {"level": "N2", "lesson": "13-3", "grammar": "～というと・～といえば・～といったら"},
+  "171": {"level": "N2", "lesson": "13-4", "grammar": "～（のこと）となると"},
+  "172": {"level": "N2", "lesson": "13-5", "grammar": "～といったら"},
+  "173": {"level": "N2", "lesson": "14-1", "grammar": "～にもかかわらず"},
+  "174": {"level": "N2", "lesson": "14-2", "grammar": "～ものの・～とはいうものの"},
+  "175": {"level": "N2", "lesson": "14-3", "grammar": "～ながら（も）"},
+  "176": {"level": "N2", "lesson": "14-4", "grammar": "～つつ（も）"},
+  "177": {"level": "N2", "lesson": "14-5", "grammar": "～といっても"},
+  "178": {"level": "N2", "lesson": "14-6", "grammar": "～からといって"},
+  "179": {"level": "N2", "lesson": "15-1", "grammar": "～としたら・～とすれば・～とすると..."},
+  "180": {"level": "N2", "lesson": "15-2", "grammar": "～ものなら"},
+  "181": {"level": "N2", "lesson": "15-3", "grammar": "～（よ）うものなら"},
+  "182": {"level": "N2", "lesson": "15-4", "grammar": "～ないことには"},
+  "183": {"level": "N2", "lesson": "15-5", "grammar": "～を抜きにしては"},
+  "184": {"level": "N2", "lesson": "15-6", "grammar": "～としても・～にしても・～にしろ・～にせよ"},
+  "185": {"level": "N2", "lesson": "16-1", "grammar": "～によって"},
+  "186": {"level": "N2", "lesson": "16-2", "grammar": "～ものだから・～もので・～もの"},
+  "187": {"level": "N2", "lesson": "16-3", "grammar": "～おかげだ/～せいだ"},
+  "188": {"level": "N2", "lesson": "16-4", "grammar": "～あまり・あまりの～に"},
+  "189": {"level": "N2", "lesson": "16-5", "grammar": "～につき"},
+  "190": {"level": "N2", "lesson": "17-1", "grammar": "～ことだし"},
+  "191": {"level": "N2", "lesson": "17-2", "grammar": "～のことだから"},
+  "192": {"level": "N2", "lesson": "17-3", "grammar": "～だけに"},
+  "193": {"level": "N2", "lesson": "17-4", "grammar": "～ばかりに"},
+  "194": {"level": "N2", "lesson": "17-5", "grammar": "～からには・～以上（は）・～上は"},
+  "195": {"level": "N2", "lesson": "18-1", "grammar": "～がたい"},
+  "196": {"level": "N2", "lesson": "18-2", "grammar": "～わけにはいかない・～わけにもいかない"},
+  "197": {"level": "N2", "lesson": "18-3", "grammar": "～かねる"},
+  "198": {"level": "N2", "lesson": "18-4", "grammar": "～ようがない"},
+  "199": {"level": "N2", "lesson": "18-5", "grammar": "～どころではない"},
+  "200": {"level": "N2", "lesson": "18-6", "grammar": "～得る／～得ない"},
+  "201": {"level": "N2", "lesson": "19-1", "grammar": "～わりに（は）"},
+  "202": {"level": "N2", "lesson": "19-2", "grammar": "～にしては"},
+  "203": {"level": "N2", "lesson": "19-3", "grammar": "～だけ（のことは）ある"},
+  "204": {"level": "N2", "lesson": "19-4", "grammar": "～として"},
+  "205": {"level": "N2", "lesson": "19-5", "grammar": "～にとって"},
+  "206": {"level": "N2", "lesson": "19-6", "grammar": "～にしたら・～にすれば・～にしてみれば..."},
+  "207": {"level": "N2", "lesson": "20-1", "grammar": "～たところ"},
+  "208": {"level": "N2", "lesson": "20-2", "grammar": "～きり"},
+  "209": {"level": "N2", "lesson": "20-3", "grammar": "～あげく"},
+  "210": {"level": "N2", "lesson": "20-4", "grammar": "～末（に）"},
+  "211": {"level": "N2", "lesson": "20-5", "grammar": "～ところだった"},
+  "212": {"level": "N2", "lesson": "20-6", "grammar": "～ずじまいだ"},
+  "213": {"level": "N2", "lesson": "21-1", "grammar": "～ぐらい・くらい"},
+  "214": {"level": "N2", "lesson": "21-2", "grammar": "～など・～なんか・～なんて"},
+  "215": {"level": "N2", "lesson": "21-3", "grammar": "～まで・～までして・～てまで"},
+  "216": {"level": "N2", "lesson": "21-4", "grammar": "～として～ない"},
+  "217": {"level": "N2", "lesson": "21-5", "grammar": "～さえ"},
+  "218": {"level": "N2", "lesson": "21-6", "grammar": "～てでも"},
+  "219": {"level": "N2", "lesson": "22-1", "grammar": "～とみえる"},
+  "220": {"level": "N2", "lesson": "22-2", "grammar": "～かねない"},
+  "221": {"level": "N2", "lesson": "22-3", "grammar": "～おそれがある"},
+  "222": {"level": "N2", "lesson": "22-4", "grammar": "～まい／～ではあるまいか"},
+  "223": {"level": "N2", "lesson": "22-5", "grammar": "～に違いない・～に相違ない"},
+  "224": {"level": "N2", "lesson": "22-6", "grammar": "～にきまっている"},
+  "225": {"level": "N2", "lesson": "23-1", "grammar": "～ものだ"},
+  "226": {"level": "N2", "lesson": "23-2", "grammar": "～というものだ"},
+  "227": {"level": "N2", "lesson": "23-3", "grammar": "～にすぎない"},
+  "228": {"level": "N2", "lesson": "23-4", "grammar": "～にほかならない"},
+  "229": {"level": "N2", "lesson": "23-5", "grammar": "～に越したことはない"},
+  "230": {"level": "N2", "lesson": "23-6", "grammar": "～しかない・～よりほかない"},
+  "231": {"level": "N2", "lesson": "23-7", "grammar": "～べきだ／～べきではない"},
+  "232": {"level": "N2", "lesson": "24-1", "grammar": "～（よ）うではないか"},
+  "233": {"level": "N2", "lesson": "24-2", "grammar": "～ことだ"},
+  "234": {"level": "N2", "lesson": "24-3", "grammar": "～ものだ/～ものではない"},
+  "235": {"level": "N2", "lesson": "24-4", "grammar": "～ことはない"},
+  "236": {"level": "N2", "lesson": "24-5", "grammar": "～まい／～(よ）うか～まいか"},
+  "237": {"level": "N2", "lesson": "24-6", "grammar": "～ものか"},
+  "238": {"level": "N2", "lesson": "25-1", "grammar": "～てしかたがない・～てしょうがない..."},
+  "239": {"level": "N2", "lesson": "25-2", "grammar": "～てならない"},
+  "240": {"level": "N2", "lesson": "25-3", "grammar": "～ないではいられない・～ずにはいられない"},
+  "241": {"level": "N2", "lesson": "25-4", "grammar": "～ないわけに（は）いかない"},
+  "242": {"level": "N2", "lesson": "25-5", "grammar": "～ざるを得ない"},
+  "243": {"level": "N2", "lesson": "26-1", "grammar": "～たいものだ・～てほしいものだ"},
+  "244": {"level": "N2", "lesson": "26-2", "grammar": "～ものだ"},
+  "245": {"level": "N2", "lesson": "26-3", "grammar": "～ないもの（だろう）か"},
+  "246": {"level": "N2", "lesson": "26-4", "grammar": "～ものがある"},
+  "247": {"level": "N2", "lesson": "26-5", "grammar": "～ことだ"},
+  "248": {"level": "N2", "lesson": "26-6", "grammar": "～ことだろう・～ことか"}
+  };
+
+  // Calculate index from seed
+  let seedHash = 0;
+  for (let i = 0; i < ultraSeed.length; i++) {
+    seedHash = (seedHash << 5) - seedHash + ultraSeed.charCodeAt(i);
+    seedHash |= 0; // Convert to 32bit integer
+  }
+  
+  // Simple LCG RNG seeded with seedHash to select multiple grammars
+  let rngState = Math.abs(seedHash);
+  const nextInt = (max) => {
+    rngState = (rngState * 1664525 + 1013904223) >>> 0;
+    return rngState % max;
+  };
+
+  const totalGrammars = 248;
+  const countToSelect = 25; // Select 25 grammar points (greater than 20)
+  const selectedSet = new Set();
+  
+  let attempts = 0;
+  while (selectedSet.size < countToSelect && attempts < 1000) {
+    const idx = nextInt(totalGrammars) + 1;
+    selectedSet.add(idx);
+    attempts++;
+  }
+
+  const selectedGrammar = Array.from(selectedSet)
+    .map(idx => grammarMapping[idx.toString()] ? grammarMapping[idx.toString()].grammar : "")
+    .filter(g => g)
+    .join("、");
+
+
+  // 遍历所有文本节点替换占位符
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.nodeValue.includes(placeholder)) {
+      node.nodeValue = node.nodeValue.replace(placeholder, ultraSeed);
+    }
+    if (node.nodeValue.includes(grammarPlaceholder)) {
+      node.nodeValue = node.nodeValue.replace(grammarPlaceholder, selectedGrammar);
+    }
+  }
+
+  // 控制台与页面可视提示
+/*
+  console.log('🌟 本次随机种子:', ultraSeed);
+  const seedDisplay = document.createElement('div');
+  seedDisplay.textContent = '本次随机种子：' + ultraSeed;
+  seedDisplay.style.cssText = `
+    margin: 15px auto; 
+    text-align: center; 
+    font-size: 14px; 
+    color: #333; 
+    background: #f4f6f8; 
+    padding: 8px 14px; 
+    border-radius: 8px; 
+    width: fit-content; 
+    box-shadow: 0 0 4px rgba(0,0,0,0.1);
+  `;*/
+  document.body.insertBefore(seedDisplay, document.body.firstChild);
+});
+
+
+    function loadQuestions() {
+      const htmlContent = document.getElementById('html-input').value.trim();
+      if (!htmlContent) {
+        alert('请输入内容！');
+        return;
+      }
+
+      const container = document.getElementById('exam-content');
+      container.innerHTML = htmlContent;
+
+      // 延迟 100ms 确保 DOM 渲染完成后加载 JS（也可用 MutationObserver）
+      setTimeout(() => {
+        const oldScript = document.getElementById('exam-script');
+        if (oldScript) oldScript.remove();
+
+        const script = document.createElement('script');
+        script.src = '/js/exam.js';
+        script.id = 'exam-script';
+        script.defer = true; // 保证 DOM 可操作
+        document.body.appendChild(script);
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://blog.yediao.dpdns.org">夜雕</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://blog.yediao.dpdns.org/2025/09/06/JLPT%E5%A4%87%E6%88%98%E8%AF%AD%E6%B3%95%E5%88%B7%E9%A2%98/">https://blog.yediao.dpdns.org/2025/09/06/JLPT%E5%A4%87%E6%88%98%E8%AF%AD%E6%B3%95%E5%88%B7%E9%A2%98/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a><a class="post-meta__tags" href="/tags/%E4%BB%A3%E7%A0%81%E7%9B%B8%E5%85%B3/">代码相关</a><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/">技术分享</a><a class="post-meta__tags" href="/tags/%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0/">语言学习</a><a class="post-meta__tags" href="/tags/%E6%97%A5%E8%AF%AD/">日语</a></div><div class="post-share"><div class="social-share" data-image="/img/s1.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2025/09/12/JLPT%E7%9C%9F%E9%A2%98/" title="JLPT真题"><img class="cover" src="/img/s1.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">JLPT真题</div></div><div class="info-2"><div class="info-item-1">选择年份对应的真题                        #input-area {       margin: 20px;     }     textarea {       width: 100%;       height: 200px;       font-size: 14px;       padding: 10px;       box-sizing: border-box;       resize: vertical;     }     green-button {       margin-top: 10px;       padding: 10px 24px;       font-size: 16px;       background-color: #4caf50;       color: white;       border: none;       border-radius: 6px;       cursor: pointer;       transition: background-color 0.3s ease;     }...</div></div></div></a><a class="pagination-related" href="/2025/09/06/N1%E8%AF%AD%E6%B3%95/" title="N1语法"><img class="cover" src="/img/s1.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">N1语法</div></div><div class="info-2"><div class="info-item-1">从 https://www.mojidict.com/article/tPE60OboPb 开始的N1语法爬取结果1-1  ~ が早いか ~ するとすぐ続いて次のことが起こる。 刚……，紧接着就发生另一件事。 ①海外旅行に出発の日、山田さんは空港に着くが早いか、コンビニに駆け込んだ。 出发去海外旅行的那天，山田一到机场，就跑进了便利店。 ②うちの子はいつも学校から帰ってきて、かばんを放り出すが早いか、遊びに行ってしまう。 我们家孩子总是从学校回来一放下书包，就出去玩了。 ③今朝、寝坊した夫は、朝ご飯を口に押し込むが早いか、玄関を出ていった。 今天早晨，睡懒觉的老公，把早饭往嘴里一塞，就走出了家门。 ④話題のその本は、店頭に並べられたが早いか、飛ぶように売れていった。 被人们热议的那本书，一摆到店头，就被人们疯狂抢购。 動詞辞書形&#x2F;た形+が早いか ⚠瞬間的なことを表す動詞につく。後には、少し意外がある事実を表す文が来る。話者の希望・意向を表す受や働きかけの文は来ない。過去のことにしか使えない。 前接表示瞬间动作的动词。后文一般叙述说话人稍微感到意外的事实。后面不能接表示说...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/09/12/JLPT%E7%9C%9F%E9%A2%98/" title="JLPT真题"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-09-12</div><div class="info-item-2">JLPT真题</div></div><div class="info-2"><div class="info-item-1">选择年份对应的真题                        #input-area {       margin: 20px;     }     textarea {       width: 100%;       height: 200px;       font-size: 14px;       padding: 10px;       box-sizing: border-box;       resize: vertical;     }     green-button {       margin-top: 10px;       padding: 10px 24px;       font-size: 16px;       background-color: #4caf50;       color: white;       border: none;       border-radius: 6px;       cursor: pointer;       transition: background-color 0.3s ease;     }...</div></div></div></a><a class="pagination-related" href="/2025/08/24/N2%E8%AF%AD%E6%B3%95/" title="N2语法"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-08-24</div><div class="info-item-2">N2语法</div></div><div class="info-2"><div class="info-item-1">从 https://www.mojidict.com/article/GHoSVP09JH 开始的N2语法爬取结果N2语法 1-1 ～際（に）～際（に） →～とき 【硬い言い方】 ……的时候。书面语 ①この整理券は、商品受け取りの際、必要です。 这张排号单在领取商品时需要用到。 ②こちらの会議室をご利用になる際は、受付で必要事項をご記入ください。 使用这间会议室时，请在前台登记必要事项。 ③アメリカの大統領は来日した際に、わたしたちの大学でスピーチを行った。 美国总统访问日本时，在我们大学做了演讲。 名詞ーの・動詞辞書形&#x2F;た形 ＋際（に） ⚠主に行為や出来事を表す動詞（使う・完成するなど）・名詞（搭乗・外出など）につく。公的な場面などで多く使い、日常の普通のことにはあまり使わない。 主要接在表达行为、事件等的动词（使う・完成する）等和名词（搭乗・外出）等后。多用于公共场合等，不太用于日常的普通事情  （ ）際に、家の中で修理をするところがあるかどうか調べておく必要がある。  A いい天気の B 大掃除の C 時間がある B 大掃除の 答案解析： 大扫除的时候，需要检查家...</div></div></div></a><a class="pagination-related" href="/2025/06/21/%E5%9C%A8%E7%BA%BFAI%E5%88%B7%E9%A2%98%E8%BE%85%E5%8A%A9%E5%A4%8D%E4%B9%A0/" title="在线AI刷题辅助复习"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-06-21</div><div class="info-item-2">在线AI刷题辅助复习</div></div><div class="info-2"><div class="info-item-1">或许是小镇做题家的得力助手请先把提示词和划了重点的复习资料喂给AI生成代码使用教程123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100101102103104105106107108109110111112113114115116117118119120121122123124125126127128129130131132133134135136137138139140141142143144145146147148149150151152153154155156157158159160161162163164165166167168169170171172173174175176177178179180181182183184185186187188...</div></div></div></a><a class="pagination-related" href="/2026/03/10/%E8%99%B9%E5%92%B2%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86/" title="虹咲活动日历"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-10</div><div class="info-item-2">虹咲活动日历</div></div><div class="info-2"><div class="info-item-1">                                                                                                                                                         document.addEventListener('DOMContentLoaded', async function () {   const res = await fetch("https://fullcalendar.yediao.dpdns.org/?v=2")   const events = await res.json()      const calendarEl = document.getElementById('calendar');   const viewportRatio = window.innerWidth / window.innerHeight;   const isMobile = viewportRatio < 0.9;    cons...</div></div></div></a><a class="pagination-related" href="/2025/08/20/%E8%B0%B7%E6%AD%8C%E8%99%B9%E5%92%B2%E6%97%A5%E5%8E%86/" title="谷歌虹咲日历"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-08-20</div><div class="info-item-2">谷歌虹咲日历</div></div><div class="info-2"><div class="info-item-1">本页面为对cloudflare代理谷歌日历进行测试     相关代码(由GPT生成)创建到CF worker里 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100101102103104105106107108109110111112113114115116117118119120121122123124125126127128129130131132133134135136137138139140141142143144145146147148149150151152153154155156157158159160161162163164165166167168169170171172173174175176177178179180181182183...</div></div></div></a><a class="pagination-related" href="/2026/07/08/%E5%9C%A8%E7%BD%91%E6%98%93%E9%82%AE%E7%AE%B1%E4%B8%AD%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E9%82%AE%E4%BB%B6%E8%BF%BD%E8%B8%AA%E8%84%9A%E6%9C%AC/" title="在网易邮箱中使用自定义邮件追踪脚本"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-08</div><div class="info-item-2">在网易邮箱中使用自定义邮件追踪脚本</div></div><div class="info-2"><div class="info-item-1">主播一开始是想知道邮件有没有被阅读，所以试用了一下网易邮箱的邮件追踪功能，结果居然不便宜，为了白嫖于是vibe了下面这个玩意，我的评价是能用，还能知道除了自己和收件人还有谁看过邮件，挺好用的 💡 核心思路：利用Canarytokens的web bug的邮件通知功能，在邮件以的形式植入一个1x1像素大小的不可见图片，这样就可以在有人打开邮件的时候，自动加载这个图片，从而访问Canarytokens的链接，然后触发警报邮件的发送，让我们能够知道是否有人看到了这幅邮件，还能看见查看者的ip和设备User Agent，非常好用 目前主流的邮件追踪也差不多是这个原理 ✨ 适配网易邮箱网易邮箱是一个典型的单页应用（SPA），页面元素的 ID 会动态变化，而且编辑器是嵌套在 iframe 中的。为了让体验达到极致，脚本解决了以下痛点： 1. 动态注入原生级 UI 按钮为了免去每次都要点开油猴菜单的繁琐操作，脚本会自动在网易邮箱写信界面的顶部工具栏（“发送”、“存草稿”、“取消”旁边）注入一个【✨ 生成追踪代码】的快捷按钮。 2. 跨 iframe 样式穿透富文本编辑器通常运行在独立的 ifr...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/%E8%99%B9%E5%92%B2.ico" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="avatar"/></div><div class="author-info-name">夜雕</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">46</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/lf12306"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget" id="currency-converter"><div class="item-headline"><i class="fas fa-exchange-alt"></i><span>货币换算</span></div><div class="currency-converter-container"><iframe src="https://widget.currency.wiki/v3/embed?style=mini-chart&size=small&theme=auto&accent=2563eb&lang=zh-CN&from=JPY&to=CNY&amount=1&lock=0&flags=1&labels=1&swap=1&branding=1&brandinglink=1&symbol=0&format=auto&decimals=4&dropdown=top10&chart=1&chartperiod=7d&width=250&height=260" width="100%" height="200" frameborder="0" style="border-radius: 12px; overflow: hidden;"></iframe></div></div><div class="card-widget card-announcement"><div class="item-headline"><img class="icon-shake fa-shake" src="/img/icon/shizuku.ico"/><span>Announcement</span></div><div class="announcement_content">在不完美的世界中，为那些追求美好的人们应援</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%B7%E5%85%88%E6%8A%8A%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%92%8C%E5%88%92%E4%BA%86%E9%87%8D%E7%82%B9%E7%9A%84%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99%E5%96%82%E7%BB%99AI%E7%94%9F%E6%88%90%E4%BB%A3%E7%A0%81"><span class="toc-number">1.</span> <span class="toc-text">请先把提示词和划了重点的复习资料喂给AI生成代码</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">使用教程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%AF%8F%E6%AC%A1%E7%94%9F%E6%88%90%E5%89%8D%E8%AE%B0%E5%BE%97%E4%BF%AE%E6%94%B9%E9%9A%8F%E6%9C%BA%E7%A7%8D%E5%AD%90"><span class="toc-number">3.</span> <span class="toc-text">每次生成前记得修改随机种子</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9C%AC%E4%BA%BA%E4%B8%8D%E5%AF%B9AI%E7%94%9F%E6%88%90%E7%9A%84%E9%A2%98%E7%9B%AE%E8%B4%9F%E8%B4%A3%EF%BC%8CAI%E7%94%9F%E6%88%90%E7%9A%84%E9%A2%98%E7%9B%AE%E5%8F%AA%E8%83%BD%E8%BE%85%E5%8A%A9%E5%A4%8D%E4%B9%A0%EF%BC%8C%E4%B8%8D%E8%83%BD%E4%BF%9D%E8%AF%81%E8%80%83%E8%AF%95%E4%BC%9A%E8%80%83"><span class="toc-number">4.</span> <span class="toc-text">本人不对AI生成的题目负责，AI生成的题目只能辅助复习，不能保证考试会考</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%9B%B4%E6%8E%A5%E6%8A%8A%E4%B8%8B%E9%9D%A2%E9%93%BE%E6%8E%A5%E9%87%8C%E7%9A%84%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99%E6%96%87%E4%BB%B6%E5%96%82%E7%BB%99ai"><span class="toc-number">5.</span> <span class="toc-text">直接把下面链接里的复习资料文件喂给ai</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BDN1%E8%AF%8D%E6%B1%87"><span class="toc-number">5.1.</span> <span class="toc-text">下载N1词汇</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BDN1%E8%AF%AD%E6%B3%95%E7%9F%A5%E8%AF%86%E7%82%B9%E6%96%87%E4%BB%B6"><span class="toc-number">5.2.</span> <span class="toc-text">下载N1语法知识点文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BDN2%E8%AF%8D%E6%B1%87"><span class="toc-number">5.3.</span> <span class="toc-text">下载N2词汇</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BDN2%E8%AF%AD%E6%B3%95%E7%9F%A5%E8%AF%86%E7%82%B9%E6%96%87%E4%BB%B6"><span class="toc-number">5.4.</span> <span class="toc-text">下载N2语法知识点文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%8D%E6%8A%8A%E4%BB%A3%E7%A0%81%E5%A4%8D%E5%88%B6%E8%BF%9B%E4%B8%8B%E9%9D%A2%E7%9A%84%E9%A2%98%E7%9B%AE%E7%94%9F%E6%88%90%E6%A1%86%E9%87%8C"><span class="toc-number">5.5.</span> <span class="toc-text">再把代码复制进下面的题目生成框里</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#input-area"><span class="toc-number">5.5.1.</span> <span class="toc-text">粘贴 HTML 试题内容：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#results"><span class="toc-number">5.5.2.</span> <span class="toc-text">得分结果</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/11/In-Fusion%20%E5%85%8B%E9%9A%86%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95/" title="In-Fusion 克隆操作方法">In-Fusion 克隆操作方法</a><time datetime="2026-12-10T17:24:57.000Z" title="Created 2026-12-11 02:24:57">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/10/%E9%85%8D%E7%BD%AE-Let-s-Encrypt-%E9%80%9A%E9%85%8D%E7%AC%A6%EF%BC%88Windows-Apache-win-acme-Cloudflare%EF%BC%89/" title="配置 Let's Encrypt 通配符（Windows + Apache + win-acme + Cloudflare）">配置 Let's Encrypt 通配符（Windows + Apache + win-acme + Cloudflare）</a><time datetime="2026-09-10T08:44:16.000Z" title="Created 2026-09-10 17:44:16">2026-09-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/07/28/2026%E6%96%B0%E6%89%98%E7%A6%8F%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C%E6%8A%80%E5%B7%A7/" title="2026新托福学术写作技巧">2026新托福学术写作技巧</a><time datetime="2026-07-28T12:40:58.000Z" title="Created 2026-07-28 21:40:58">2026-07-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/07/08/%E5%9C%A8%E7%BD%91%E6%98%93%E9%82%AE%E7%AE%B1%E4%B8%AD%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E9%82%AE%E4%BB%B6%E8%BF%BD%E8%B8%AA%E8%84%9A%E6%9C%AC/" title="在网易邮箱中使用自定义邮件追踪脚本">在网易邮箱中使用自定义邮件追踪脚本</a><time datetime="2026-07-08T01:27:45.000Z" title="Created 2026-07-08 10:27:45">2026-07-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/14/%E5%88%86%E5%AD%90%E7%94%9F%E7%89%A9%E5%AD%A6%E4%B8%93%E4%B8%9A%E5%90%8D%E8%AF%8D%E4%B8%AD%E6%97%A5%E8%8B%B1%E5%AF%B9%E7%85%A7%E8%A1%A8/" title="分子生物学专业名词中日英对照表">分子生物学专业名词中日英对照表</a><time datetime="2026-04-14T04:43:56.000Z" title="Created 2026-04-14 13:43:56">2026-04-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 夜雕</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const changeScriptToMath = article => {
+    article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+      const display = /mode=display/.test(el.type)
+      const node = document.createElement(display ? 'div' : 'span')
+      node.textContent = display
+        ? `$$${el.textContent}$$`
+        : `$${el.textContent}$`
+      el.parentNode.replaceChild(node, el)
+    })
+  }
+
+  const loadMathjax = () => {
+    const article = document.getElementById('article-container')
+    if (!article || article.querySelector('.hbe-container')) return
+    changeScriptToMath(article)
+
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            'ui/lazy'
+          ],
+          paths: {
+            // MathJax loads these separately published packages at runtime.
+            'mathjax-newcm': 'https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': 'https://cdn.jsdelivr.net/npm/@mathjax/mathjax-mhchem-font-extension@4.1.3'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          lazyMargin: '200px',
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.typesetClear()
+      MathJax.typesetPromise([ article ])
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  if (window.pjax) loadMathjax()
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadMathjax)
+  else loadMathjax()
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}<\/body><\/html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners and stale content before re-rendering
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      const oldError = item.querySelector('.mermaid-error')
+      if (oldError) oldError.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/currency.js"></script><script src="/js/sweetalert2@11.js"></script><script async data-pjax src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="要搜点什么呢？" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

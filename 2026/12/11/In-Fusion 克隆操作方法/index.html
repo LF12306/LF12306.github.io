@@ -1,0 +1,1292 @@
+<!DOCTYPE html><html lang="Zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>In-Fusion 克隆操作方法 | 夜雕の博客</title><meta name="author" content="夜雕"><meta name="copyright" content="夜雕"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="In-Fusion 利用 DNA 片段末端的同源区进行定向组装。这里以用 BSD 替换 Puro 为例，记录从载体线性化到测序验证的操作。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="In-Fusion 克隆操作方法">
+<meta property="og:url" content="https://blog.yediao.dpdns.org/2026/12/11/In-Fusion%20%E5%85%8B%E9%9A%86%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95/index.html">
+<meta property="og:site_name" content="夜雕の博客">
+<meta property="og:description" content="In-Fusion 利用 DNA 片段末端的同源区进行定向组装。这里以用 BSD 替换 Puro 为例，记录从载体线性化到测序验证的操作。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.yediao.dpdns.org/img/s1.png">
+<meta property="article:published_time" content="2026-12-10T17:24:57.000Z">
+<meta property="article:modified_time" content="2026-12-12T09:28:19.808Z">
+<meta property="article:author" content="夜雕">
+<meta property="article:tag" content="分子生物学">
+<meta property="article:tag" content="学习笔记">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.yediao.dpdns.org/img/s1.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "In-Fusion 克隆操作方法",
+  "url": "https://blog.yediao.dpdns.org/2026/12/11/In-Fusion%20%E5%85%8B%E9%9A%86%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95/",
+  "image": "https://blog.yediao.dpdns.org/img/s1.png",
+  "datePublished": "2026-12-10T17:24:57.000Z",
+  "dateModified": "2026-12-12T09:28:19.808Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "夜雕",
+      "url": "https://blog.yediao.dpdns.org"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/tennouji.ico"><link rel="canonical" href="https://blog.yediao.dpdns.org/2026/12/11/In-Fusion%20%E5%85%8B%E9%9A%86%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//static.cloudflareinsights.com"/><link rel="preconnect" href="https://busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script defer="defer" data-pjax="data-pjax" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;e6846ba78c4943cdaff5d550767755b5&quot;}"></script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":200,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More',
+    errorText: 'Failed to load gallery'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'In-Fusion 克隆操作方法',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/wave.css?1"><link rel="stylesheet" href="/css/font.css"><link rel="stylesheet" href="/css/fa-shake.css"><link rel="stylesheet" href="/css/heimu.css"><link rel="stylesheet" href="/css/currency.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/%E8%83%8C%E6%99%AF.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/%E8%99%B9%E5%92%B2.ico" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">46</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/bg.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/%E8%99%B9%E5%92%B2.ico" alt="Logo"><span class="site-name">夜雕の博客</span></a><a class="nav-page-title" href="/"><span class="site-name">In-Fusion 克隆操作方法</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">In-Fusion 克隆操作方法</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-10T17:24:57.000Z" title="Created 2026-12-11 02:24:57">2026-12-11</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-12T09:28:19.808Z" title="Updated 2026-12-12 18:28:19">2026-12-12</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">1403</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>6 mins</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>In-Fusion 利用 DNA 片段末端的同源区进行定向组装。这里以用 BSD 替换 Puro 为例，记录从载体线性化到测序验证的操作。</p>
+<span id="more"></span>
+
+<h2 id="1-准备线性化载体和插入片段"><a href="#1-准备线性化载体和插入片段" class="headerlink" title="1. 准备线性化载体和插入片段"></a>1. 准备线性化载体和插入片段</h2><ol>
+<li><strong>线性化载体。</strong> 在预定替换区的两侧设计两条向外扩增的引物，用反向 PCR 得到保留部分的载体骨架。若有适合的酶切位点，也可通过限制酶切获得线性化载体。<a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1203539/">Ochman 等，1988</a></li>
+</ol>
+<!-- 反向PCR 演示开始 -->
+
+<link rel="stylesheet" href="/css/In-Fusion克隆操作方法/workflow.css">
+<script defer src="/js/in-fusion-replay.js"></script>
+
+<figure class="fusion-demo" id="in-fusion-ipcr" aria-label="线性化载体">
+  <svg class="fusion-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <defs>
+      <!-- One circular plasmid map, with the same quarter arc highlighted in every scene. -->
+      <circle id="fusion-ring-back" class="fusion-dna-ring" cx="180" cy="100" r="64"/>
+      <path id="fusion-ring-top" class="fusion-dna-ring" d="M134.75 54.75 A64 64 0 0 1 225.25 54.75"/>
+      <g id="fusion-puro-ring">
+        <use class="fusion-dna-bone" href="#fusion-ring-back"/>
+        <use class="fusion-dna-puro" href="#fusion-ring-top"/>
+      </g>
+      <g id="fusion-puro-plasmid">
+        <use href="#fusion-puro-ring"/>
+        <text class="fusion-dna-text fusion-dna-puro" x="180" y="105">Puro</text>
+      </g>
+      <!-- The strand itself is the arrow shaft. Mirror only the tip at the top of the ring. -->
+      <path id="fusion-direction-arrow" d="M176 31L184 36.13 176 41" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="fusion-clockwise">
+        <use href="#fusion-direction-arrow"/>
+        <text class="fusion-dna-text fusion-dna-end" x="148" y="72">5′</text>
+        <text class="fusion-dna-text fusion-dna-end" x="212" y="72">3′</text>
+      </g>
+      <g id="fusion-counterclockwise">
+        <use href="#fusion-direction-arrow" transform="translate(360 0) scale(-1 1)"/>
+        <text class="fusion-dna-text fusion-dna-end" x="148" y="72">3′</text>
+        <text class="fusion-dna-text fusion-dna-end" x="212" y="72">5′</text>
+      </g>
+      <g id="fusion-heat">
+        <path class="fusion-dna-guide" d="M14 25V12a4 4 0 0 1 8 0v13a7 7 0 1 1-8 0Z M26 12h4 M26 17h3 M26 22h4"/>
+        <path d="M18 30V14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="18" cy="31" r="3.5" fill="currentColor"/>
+      </g>
+      <path id="fusion-vector-tip" class="fusion-dna-guide" d="M130 29 122.6 30.6 128 36.4"/>
+      <g id="fusion-linear-backbone">
+        <path class="fusion-dna-rail fusion-dna-bone" d="M94 91H266 M94 107H266"/>
+        <path class="fusion-dna-rail fusion-dna-left" d="M52 91H94 M52 107H94"/>
+        <path class="fusion-dna-rail fusion-dna-right" d="M266 91H308 M266 107H308"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="fusion-flow" role="list" aria-label="载体线性化流程">
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="48 20 264 160" width="264" height="160" role="img" aria-label="单个圆环表示带 Puro 的载体质粒">
+        <use href="#fusion-puro-plasmid"/>
+      </svg>
+      <span>载体质粒</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="0 0 360 198" width="360" height="198" role="img" aria-label="分别展示同一质粒的两条环状模板链。沿 5′ 到 3′，左环顺时针，右环逆时针。外侧的引物背向 Puro 延伸。">
+        <g transform="translate(-80 0)">
+          <use href="#fusion-puro-ring" transform="rotate(90 180 100)"/>
+          <use href="#fusion-clockwise"/>
+        </g>
+        <g transform="translate(80 0)">
+          <use href="#fusion-puro-ring" transform="rotate(-90 180 100)"/>
+          <use href="#fusion-counterclockwise"/>
+        </g>
+        <g class="fusion-dna-copy">
+          <path class="fusion-dna-rail" d="M151.6 48.4 A73 73 0 0 0 122.6 30.6 M208.4 48.4 A73 73 0 0 1 237.4 30.6"/>
+          <use href="#fusion-vector-tip"/>
+          <use href="#fusion-vector-tip" transform="translate(360 0) scale(-1 1)"/>
+        </g>
+      </svg>
+      <span>反向 PCR</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="12 4 336 190" width="336" height="190" role="img" aria-label="线性双链骨架，上链从右向左为 5′ 到 3′，下链方向相反。紫色与蓝色标出两端。">
+        <use href="#fusion-linear-backbone"/>
+        <g class="fusion-dna-text fusion-dna-copy">
+          <text x="34" y="94">3′</text>
+          <text x="326" y="94">5′</text>
+          <text x="34" y="114">5′</text>
+          <text x="326" y="114">3′</text>
+        </g>
+      </svg>
+      <span>线性载体</span>
+    </div>
+  </div>
+  <details class="fusion-motion">
+    <summary>
+      <svg class="fusion-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11l8-5.5z"/></svg>
+      <svg class="fusion-close" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg>
+      <span class="fusion-play">播放动画</span><span class="fusion-close">收起动画</span>
+    </summary>
+    <div class="fusion-screen">
+      <svg viewBox="0 0 360 198" width="360" height="198" role="img" aria-label="一个圆环展开为同一质粒的两条等长模板链。沿 5′ 到 3′，左环顺时针，右环逆时针。新链背向 Puro 延伸，在下一轮热变性时分离。两个模板环淡出，后续循环中的两条互补子链分别转向，按反向平行的方向靠拢形成双链线性载体。">
+        <use class="phase-start" href="#fusion-puro-plasmid"/>
+        <use class="fusion-heat" href="#fusion-heat"/>
+        <g class="phase-middle">
+          <g class="vector-template" style="--side: -1">
+            <use class="vector-region" href="#fusion-puro-ring"/>
+            <use class="strand-direction" href="#fusion-clockwise"/>
+          </g>
+          <g class="vector-template" style="--side: 1">
+            <use class="vector-region" href="#fusion-puro-ring"/>
+            <use class="strand-direction" href="#fusion-counterclockwise"/>
+          </g>
+          <!-- The first tenth of each path is the primer. The same path grows and then peels away. -->
+          <g class="fusion-dna-copy vector-daughter" style="--side: -1">
+            <path class="fusion-dna-rail vector-copy" pathLength="100"
+              d="M151.6 48.4 C123 19.9 77 19.9 48.4 48.4 C19.9 77 19.9 123 48.4 151.6 C77 180.1 127 180 156 147"/>
+            <use class="vector-tip" href="#fusion-vector-tip"/>
+            <g class="fusion-dna-text" transform="translate(51 99)">
+              <path class="fusion-dna-rail vector-straight" d="M0 -128V128"/>
+              <text class="vector-end" style="--end: -1" dy=".34em">5′</text>
+              <text class="vector-end" style="--end: 1" dy=".34em">3′</text>
+            </g>
+          </g>
+          <g class="fusion-dna-copy vector-daughter" style="--side: 1">
+            <g transform="translate(360 0) scale(-1 1)">
+              <path class="fusion-dna-rail vector-copy" pathLength="100"
+                d="M151.6 48.4 C123 19.9 77 19.9 48.4 48.4 C19.9 77 19.9 123 48.4 151.6 C77 180.1 127 180 156 147"/>
+              <use class="vector-tip" href="#fusion-vector-tip"/>
+            </g>
+            <g class="fusion-dna-text" transform="translate(309 99)">
+              <path class="fusion-dna-rail vector-straight" d="M0 -128V128"/>
+              <text class="vector-end" style="--end: -1" dy=".34em">5′</text>
+              <text class="vector-end" style="--end: 1" dy=".34em">3′</text>
+            </g>
+          </g>
+          <text class="fusion-dna-text fusion-dna-label vector-cycles" x="180" y="167">↻ PCR</text>
+          <use class="phase-result" href="#fusion-linear-backbone"/>
+        </g>
+      </svg>
+    </div>
+  </details>
+</figure>
+
+
+<!-- 反向PCR 演示结束 -->
+
+<ol start="2">
+<li><strong>扩增插入片段。</strong> 以另一个含 BSD 的质粒为模板。两条引物的 <strong>3′ 端各有 20 nt</strong> 与 BSD 对应末端配对，<strong>5′ 端各有 15 nt</strong> 同源尾。首轮延伸时，尾序列随引物进入新链。后续循环以带尾的新链为模板，复制出尾序列的互补链，最终得到两端各带 <strong>15 bp 同源区</strong> 的双链插入片段。<a target="_blank" rel="noopener" href="https://genome.cshlp.org/content/3/1/77.full.pdf#page=1">Weighardt 等，1993</a> · <a target="_blank" rel="noopener" href="https://catalog.takara-bio.co.jp/com/tech_info_detail.php?masterid=M100005118&mode=1&unitid=U100006752">Takara Bio 同源尾设计图</a></li>
+</ol>
+<figure class="fusion-demo fusion-insert" id="in-fusion-bsd" aria-label="扩增 BSD 插入片段">
+  <svg class="fusion-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <defs>
+      <g id="fusion-bsd-ring">
+        <use class="fusion-dna-flank" href="#fusion-ring-back"/>
+        <use class="fusion-dna-bsd" href="#fusion-ring-top"/>
+      </g>
+      <g id="fusion-bsd-donor">
+        <use href="#fusion-bsd-ring"/>
+        <text class="fusion-dna-text fusion-dna-bsd" x="180" y="105">BSD</text>
+      </g>
+      <!-- The 42-unit tails and 56-unit binding sites depict the 15:20 ratio around the condensed BSD region. -->
+      <g id="fusion-bsd-original-strands">
+        <path class="fusion-dna-rail fusion-dna-flank" d="M8 94Q20 82 34 82H94 M266 82H326Q340 82 352 94
+          M8 104Q20 116 34 116H94 M266 116H326Q340 116 352 104"/>
+        <path class="fusion-dna-rail fusion-dna-bsd" d="M94 82H266 M94 116H266"/>
+      </g>
+      <path id="fusion-bsd-primer-reverse" class="fusion-dna-rail fusion-dna-bsd" d="M266 68H210"/>
+      <path id="fusion-bsd-primer-forward" class="fusion-dna-rail fusion-dna-bsd" d="M94 130H150"/>
+      <path id="fusion-bsd-tail-reverse" class="fusion-dna-rail fusion-dna-right" d="M266 68H308"/>
+      <path id="fusion-bsd-tail-forward" class="fusion-dna-rail fusion-dna-left" d="M94 130H52"/>
+      <path id="fusion-bsd-primer-tips" class="fusion-dna-guide fusion-dna-bsd" d="M218 63L210 68L218 73 M142 125L150 130L142 135"/>
+      <g id="fusion-bsd-first-counts">
+        <text class="fusion-dna-text fusion-dna-count fusion-dna-left" x="70" y="167">15 nt</text>
+        <text class="fusion-dna-text fusion-dna-count fusion-dna-bsd" x="122" y="154">20 bp</text>
+        <text class="fusion-dna-text fusion-dna-count fusion-dna-bsd" x="238" y="54">20 bp</text>
+        <text class="fusion-dna-text fusion-dna-count fusion-dna-right" x="290" y="41">15 nt</text>
+      </g>
+      <linearGradient id="fusion-bsd-extend-reverse" gradientUnits="userSpaceOnUse" x1="30" x2="210">
+        <stop offset=".3556" style="stop-color: var(--flank)"/>
+        <stop offset=".3556" style="stop-color: var(--bsd)"/>
+      </linearGradient>
+      <linearGradient id="fusion-bsd-extend-forward" gradientUnits="userSpaceOnUse" x1="150" x2="330">
+        <stop offset=".6444" style="stop-color: var(--bsd)"/>
+        <stop offset=".6444" style="stop-color: var(--flank)"/>
+      </linearGradient>
+      <g id="fusion-bsd-duplex">
+        <path class="fusion-dna-rail fusion-dna-bsd" d="M94 91H266 M94 107H266"/>
+        <path class="fusion-dna-rail fusion-dna-left" d="M52 91H94 M52 107H94"/>
+        <path class="fusion-dna-rail fusion-dna-right" d="M266 91H308 M266 107H308"/>
+      </g>
+      <g id="fusion-bsd-amplicon">
+        <use href="#fusion-bsd-duplex"/>
+        <path class="fusion-dna-guide fusion-dna-left" d="M52 80v-4h42v4"/>
+        <path class="fusion-dna-guide fusion-dna-right" d="M266 80v-4h42v4"/>
+        <text class="fusion-dna-text fusion-dna-count fusion-dna-left" x="73" y="66">15 bp</text>
+        <text class="fusion-dna-text fusion-dna-count fusion-dna-right" x="287" y="66">15 bp</text>
+        <text class="fusion-dna-text fusion-dna-bsd" x="180" y="64">BSD</text>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="fusion-flow" role="list" aria-label="BSD 扩增流程">
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="48 20 264 160" width="264" height="160" role="img" aria-label="供体质粒携带绿色 BSD 片段">
+        <use href="#fusion-bsd-donor"/>
+      </svg>
+      <span>供体质粒</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="0 0 360 198" width="360" height="198" role="img" aria-label="首轮 PCR 中，两条引物各用 3′ 端 20 nt 与 BSD 的对应模板链退火，各保留 15 nt 的未配对 5′ 尾">
+        <use href="#fusion-bsd-original-strands"/>
+        <use href="#fusion-bsd-primer-reverse"/>
+        <use href="#fusion-bsd-primer-forward"/>
+        <use href="#fusion-bsd-tail-reverse" transform="rotate(-20 266 68)"/>
+        <use href="#fusion-bsd-tail-forward" transform="rotate(-20 94 130)"/>
+        <use href="#fusion-bsd-primer-tips"/>
+        <use href="#fusion-bsd-first-counts"/>
+      </svg>
+      <span>两端退火</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="40 20 280 160" width="280" height="160" role="img" aria-label="双链 BSD 扩增产物含左、右各 15 bp 同源区">
+        <use href="#fusion-bsd-amplicon"/>
+      </svg>
+      <span>BSD 扩增产物</span>
+    </div>
+  </div>
+  <details class="fusion-motion">
+    <summary>
+      <svg class="fusion-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11l8-5.5z"/></svg>
+      <svg class="fusion-close" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg>
+      <span class="fusion-play">播放动画</span><span class="fusion-close">收起动画</span>
+    </summary>
+    <div class="fusion-screen">
+      <svg viewBox="0 0 360 198" width="360" height="198" role="img" aria-label="供体质粒的两条环状模板链展开，5′ 到 3′ 的方向在左环为顺时针，在右环为逆时针。首轮，两条引物各与 BSD 模板配对 20 bp，各自带入 15 nt 同源尾。下一轮热变性时，新生链与供体质粒分离，分别成为对侧引物延伸的模板。后续循环得到两端各带 15 bp 同源区的双链 BSD。">
+        <use class="phase-start" href="#fusion-bsd-donor"/>
+        <g class="insert-template" style="--side: -1">
+          <use href="#fusion-bsd-ring"/>
+          <use class="strand-direction" href="#fusion-clockwise"/>
+        </g>
+        <g class="insert-template" style="--side: 1">
+          <use href="#fusion-bsd-ring"/>
+          <use class="strand-direction" href="#fusion-counterclockwise"/>
+        </g>
+        <use class="fusion-heat" href="#fusion-heat"/>
+        <g class="phase-middle">
+          <use class="insert-window" href="#fusion-bsd-original-strands"/>
+          <text class="fusion-dna-text fusion-dna-label insert-round-one" x="180" y="104">第 1 轮</text>
+          <use class="insert-lengths" href="#fusion-bsd-first-counts"/>
+          <use class="insert-tip" href="#fusion-bsd-primer-tips"/>
+
+          <!-- Each new strand, including its 5′ tail and copied flank, becomes a template in place. -->
+          <g class="insert-copy" style="--direction: -1">
+            <use class="insert-tail" href="#fusion-bsd-tail-reverse" style="transform-origin: 266px 68px"/>
+            <use href="#fusion-bsd-primer-reverse"/>
+            <path class="fusion-dna-rail insert-extension" pathLength="100" d="M210 68H30" style="stroke: url(#fusion-bsd-extend-reverse)"/>
+          </g>
+          <g class="insert-copy" style="--direction: 1">
+            <use class="insert-tail" href="#fusion-bsd-tail-forward" style="transform-origin: 94px 130px"/>
+            <use href="#fusion-bsd-primer-forward"/>
+            <path class="fusion-dna-rail insert-extension" pathLength="100" d="M150 130H330" style="stroke: url(#fusion-bsd-extend-forward)"/>
+          </g>
+
+          <!-- The opposite primers bind the released strands. Only the far tail is copied in each lane. -->
+          <g class="insert-round-two">
+            <text class="fusion-dna-text fusion-dna-label" x="180" y="104">第 2 轮</text>
+            <g transform="translate(0 -58)">
+              <use class="insert-tail" href="#fusion-bsd-tail-forward" style="transform-origin: 94px 130px"/>
+              <use href="#fusion-bsd-primer-forward"/>
+              <path class="fusion-dna-rail fusion-dna-bsd insert-extension" pathLength="100" d="M150 130H266"/>
+              <path class="fusion-dna-rail fusion-dna-right tail-extension" pathLength="100" d="M266 130H308"/>
+            </g>
+            <g transform="translate(0 58)">
+              <use class="insert-tail" href="#fusion-bsd-tail-reverse" style="transform-origin: 266px 68px"/>
+              <use href="#fusion-bsd-primer-reverse"/>
+              <path class="fusion-dna-rail fusion-dna-bsd insert-extension" pathLength="100" d="M210 68H94"/>
+              <path class="fusion-dna-rail fusion-dna-left tail-extension" pathLength="100" d="M94 68H52"/>
+            </g>
+          </g>
+        </g>
+        <g class="phase-result">
+          <use href="#fusion-bsd-amplicon"/>
+          <text class="fusion-dna-text fusion-dna-label" x="180" y="143">↻ PCR</text>
+        </g>
+      </svg>
+    </div>
+  </details>
+</figure>
+
+
+<ol start="3">
+<li><strong>检查和纯化 DNA。</strong> 用凝胶电泳确认载体和插入片段的目标条带。条带单一时可柱纯化，出现预期长度的条带时切取目标条带进行胶回收（<a href="/2025/12/30/%E5%88%86%E5%AD%90%E7%94%9F%E7%89%A9%E5%AD%A6%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B/#5-%E8%B7%91%E8%83%B6%E4%B8%8E%E8%83%B6%E5%9B%9E%E6%94%B6">参考</a>）。纯化后测定 DNA 的浓度。<a target="_blank" rel="noopener" href="https://catalog.takara-bio.co.jp/product/basic_info.php?unitid=U100009465">Takara Bio 单片段克隆流程</a></li>
+</ol>
+<h3 id="反向PCR示例（20-µL-载体）"><a href="#反向PCR示例（20-µL-载体）" class="headerlink" title="反向PCR示例（20 µL 载体）"></a>反向PCR示例（20 µL 载体）</h3><p>以 KOD FX Neo 为例，试剂比例如下。先配 19 µL 预混液，再加 1 µL 载体模板。</p>
+<table>
+<thead>
+<tr>
+<th>组分</th>
+<th align="right">每管体积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2× PCR Buffer for KOD FX Neo</td>
+<td align="right">10 µL</td>
+</tr>
+<tr>
+<td>dNTP 混合液（各 2 mM）</td>
+<td align="right">4 µL</td>
+</tr>
+<tr>
+<td>PCR 用水</td>
+<td align="right">2.5 µL</td>
+</tr>
+<tr>
+<td>正向引物（20 µM）</td>
+<td align="right">0.75 µL</td>
+</tr>
+<tr>
+<td>反向引物（20 µM）</td>
+<td align="right">0.75 µL</td>
+</tr>
+<tr>
+<td>KOD FX Neo</td>
+<td align="right">1 µL</td>
+</tr>
+<tr>
+<td>载体模板（50 ng&#x2F;µL）</td>
+<td align="right">1 µL</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td align="right"><strong>20 µL</strong></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>温度与时间</th>
+<th align="right">次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始变性</td>
+<td>94 °C，2 min</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>循环 1</td>
+<td>98 °C，10 s → 72 °C，4.5 min</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>循环 2</td>
+<td>98 °C，10 s → 70 °C，4.5 min</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>循环 3</td>
+<td>98 °C，10 s → 68 °C，4.5 min</td>
+<td align="right">30</td>
+</tr>
+<tr>
+<td>末延伸</td>
+<td>68 °C，7 min</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>保温</td>
+<td>4 °C，保持</td>
+<td align="right">—</td>
+</tr>
+</tbody></table>
+<p>插入片段另管扩增。根据引物的退火温度和片段长度设定 PCR 程序。<a target="_blank" rel="noopener" href="https://lifescience.toyobo.co.jp/detail/detail.php?product_detail_id=165">TOYOBO KOD FX Neo 的 PCR 条件</a></p>
+<h2 id="2-配制-10-µL-In-Fusion-反应"><a href="#2-配制-10-µL-In-Fusion-反应" class="headerlink" title="2. 配制 10 µL In-Fusion 反应"></a>2. 配制 10 µL In-Fusion 反应</h2><p>按片段长度和纯化后的实测浓度计算 DNA 加样量。载体、插入片段与水合计 <strong>8 µL</strong>，再加入 <strong>2 µL 的 5× In-Fusion Snap Assembly Master Mix</strong>。右列是手写示例的体积。</p>
+<table>
+<thead>
+<tr>
+<th>组分</th>
+<th>配法</th>
+<th align="right">示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性化载体</td>
+<td>按实测浓度配取</td>
+<td align="right">2.39 µL</td>
+</tr>
+<tr>
+<td>插入片段</td>
+<td>按实测浓度配取</td>
+<td align="right">0.66 µL</td>
+</tr>
+<tr>
+<td>水</td>
+<td>补足至 8 µL</td>
+<td align="right">4.95 µL</td>
+</tr>
+<tr>
+<td>5× In-Fusion Snap Assembly Master Mix</td>
+<td>2 µL</td>
+<td align="right">2 µL</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>10 µL</strong></td>
+<td align="right"><strong>10 µL</strong></td>
+</tr>
+</tbody></table>
+<p>混匀后在 <strong>50 °C 反应 15 min</strong>，随后置于冰上，准备转化。<a target="_blank" rel="noopener" href="https://static.igem.wiki/teams/5363/protocol/in-fusion-snap-assembly-user-manual.pdf#page=7">Takara Bio In-Fusion Snap Assembly 用户手册，第 7–8 页（PDF）</a></p>
+<figure class="fusion-demo fusion-assembly" id="in-fusion-assembly" aria-label="线性化载体与 BSD 组装成环">
+  <svg class="fusion-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <defs>
+      <!-- The same junction colours follow the two fragments into the colony screen. -->
+      <marker id="fusion-left-dot" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6">
+        <circle class="fusion-dna-left" cx="6" cy="6" r="5" fill="currentColor"/>
+      </marker>
+      <marker id="fusion-right-dot" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6">
+        <circle class="fusion-dna-right" cx="6" cy="6" r="5" fill="currentColor"/>
+      </marker>
+      <g id="fusion-assembly-inputs" class="fusion-dna-rail">
+        <path class="fusion-dna-bone" d="M42 126H318 M42 138H318"/>
+        <path class="fusion-dna-bsd" d="M168 60H192 M168 72H192"/>
+        <path class="fusion-dna-left" d="M30 138H42 M160 60H168"/>
+        <path class="fusion-dna-right" d="M318 126H330 M192 72H200"/>
+      </g>
+      <g id="fusion-trim-ends" class="fusion-dna-rail">
+        <path class="fusion-dna-left" d="M30 126H42 M160 72H168"/>
+        <path class="fusion-dna-right" d="M318 138H330 M192 60H200"/>
+      </g>
+      <g id="fusion-input-labels">
+        <text class="fusion-dna-text fusion-dna-bsd" x="180" y="47">BSD</text>
+        <text class="fusion-dna-text fusion-dna-bone" x="180" y="168">线性化载体</text>
+      </g>
+      <path id="fusion-open-vector" class="fusion-dna-ring fusion-dna-bone fusion-tipped" d="M156 64.12A72 72 0 1 0 204 64.12"/>
+      <path id="fusion-short-insert" class="fusion-dna-ring fusion-dna-bsd fusion-tipped" d="M156 64.12A72 72 0 0 1 204 64.12"/>
+      <g id="fusion-left-callout" class="fusion-dna-left">
+        <path class="fusion-dna-guide" d="M147 58L128 39H77"/>
+        <text class="fusion-dna-text fusion-dna-count" x="102" y="32">15 bp</text>
+      </g>
+      <g id="fusion-right-callout" class="fusion-dna-right">
+        <path class="fusion-dna-guide" d="M213 58L232 39H283"/>
+        <text class="fusion-dna-text fusion-dna-count" x="258" y="32">15 bp</text>
+      </g>
+      <text id="fusion-ring-label" class="fusion-dna-text fusion-dna-bsd fusion-dna-count" x="180" y="105">BSD</text>
+    </defs>
+  </svg>
+
+  <div class="fusion-flow" role="list" aria-label="In-Fusion 组装流程，片段长度为示意">
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="8 5 344 210" width="344" height="210" role="img" aria-label="长的线性化载体与短的 BSD 插入片段">
+        <use href="#fusion-assembly-inputs"/>
+        <use href="#fusion-trim-ends"/>
+        <use href="#fusion-input-labels"/>
+        <path class="fusion-dna-guide fusion-dna-copy" d="M173 98H187 M180 91V105" style="stroke-width:3"/>
+      </svg>
+      <span>加入 5× In-Fusion</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="8 5 344 210" width="344" height="210" role="img" aria-label="线性化载体弯成开口环，BSD 左端与紫色接头配对，右端仍悬空">
+        <use href="#fusion-open-vector"/>
+        <use href="#fusion-short-insert" transform="rotate(-38 156 64.12)"/>
+        <use href="#fusion-left-callout"/>
+        <use href="#fusion-ring-label"/>
+      </svg>
+      <span>左端配对</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="8 5 344 210" width="344" height="210" role="img" aria-label="BSD 右端与青色接头配对成环，转化后由宿主修复接头">
+        <use href="#fusion-open-vector"/>
+        <use href="#fusion-short-insert"/>
+        <use href="#fusion-left-callout"/>
+        <use href="#fusion-right-callout"/>
+        <use href="#fusion-ring-label"/>
+      </svg>
+      <span>右端配对成环</span>
+    </div>
+  </div>
+  <details class="fusion-motion">
+    <summary>
+      <svg class="fusion-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11l8-5.5z"/></svg>
+      <svg class="fusion-close" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg>
+      <span class="fusion-play">播放动画</span><span class="fusion-close">收起动画</span>
+    </summary>
+    <div class="fusion-screen">
+      <svg viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="骨架弯成开口环。先放大左端，再放大右端。每处放大图中，BSD 的同源标记移入，骨架上的重复标记退出，重叠后只计一段 15 bp。色块移出仅表示图中去重。">
+        <g class="assembly-input">
+          <use href="#fusion-assembly-inputs"/>
+          <use href="#fusion-trim-ends"/>
+          <use href="#fusion-input-labels"/>
+          <g class="assembly-mix">
+            <text class="fusion-dna-text fusion-dna-label" x="180" y="21">5× In-Fusion Snap Assembly Master Mix</text>
+            <path class="fusion-dna-copy mix-drop" fill="currentColor" d="M254 40C251 47 246 50 246 56a8 8 0 0 0 16 0c0-6-5-9-8-16z"/>
+          </g>
+        </g>
+        <g class="assembly-map">
+          <path class="fusion-dna-ring fusion-dna-bone fusion-tipped assembly-bend" d="M30 132H330"/>
+          <use class="assembly-arc" href="#fusion-open-vector"/>
+          <use class="assembly-dock" href="#fusion-short-insert"/>
+          <use class="assembly-left" href="#fusion-left-callout"/>
+          <use class="assembly-right" href="#fusion-right-callout"/>
+          <use class="assembly-label" href="#fusion-ring-label"/>
+          <circle class="assembly-focus fusion-dna-guide fusion-dna-left" cx="156" cy="60" r="15"/>
+          <circle class="assembly-focus fusion-dna-guide fusion-dna-right" cx="204" cy="60" r="15"/>
+          <g class="assembly-repair fusion-dna-bone">
+            <rect class="fusion-dna-guide" x="153" y="117" width="54" height="28" rx="14"/>
+            <path class="fusion-dna-guide" d="M166 134q4-12 9-4t9 0q5-8 10 1"/>
+            <text class="fusion-dna-text fusion-dna-label" x="180" y="164">E. coli</text>
+          </g>
+        </g>
+
+        <!-- Each strip is a map symbol with 15 cells, not a molecular strand. -->
+        <defs>
+          <g id="fusion-overlap-strip">
+            <rect x="111" y="-13" width="138" height="26" rx="5" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M113.5 0h134" stroke="currentColor" stroke-width="18" stroke-dasharray="7 2"/>
+          </g>
+        </defs>
+        <g class="detail-accent">
+          <g class="assembly-detail">
+            <g class="fusion-dna-text fusion-dna-count detail-labels">
+              <text class="detail-left" x="180" y="29">左端同源区</text>
+              <text class="detail-right" x="180" y="29">右端同源区</text>
+            </g>
+            <g class="detail-geometry">
+              <path class="fusion-dna-bone" d="M24 124H110" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+              <rect class="detail-slot" x="111" y="111" width="138" height="26" rx="5" stroke="currentColor" stroke-dasharray="4 3" fill="none"/>
+              <g class="detail-out">
+                <use href="#fusion-overlap-strip" y="124"/>
+              </g>
+              <g class="detail-in">
+                <path class="fusion-dna-bsd" d="M250 68H336" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+                <use href="#fusion-overlap-strip" y="68"/>
+              </g>
+              <path class="fusion-dna-guide detail-arrow" stroke-width="2" d="M143 88v15m-5-5 5 5 5-5 M180 88v15m-5-5 5 5 5-5 M217 88v15m-5-5 5 5 5-5"/>
+            </g>
+            <g class="fusion-dna-text detail-labels">
+              <g class="detail-left">
+                <text class="fusion-dna-bone" x="65" y="109">骨架</text>
+                <text class="fusion-dna-bsd detail-in" x="295" y="53">BSD</text>
+              </g>
+              <g class="detail-right">
+                <text class="fusion-dna-bone" x="295" y="109">骨架</text>
+                <text class="fusion-dna-bsd detail-in" x="65" y="53">BSD</text>
+              </g>
+              <g class="detail-result">
+                <path class="fusion-dna-guide" d="M111 100v-7h138v7"/>
+                <text class="fusion-dna-count" x="180" y="81">15 bp</text>
+              </g>
+              <g class="fusion-dna-label">
+                <text class="detail-before" x="180" y="199">两排色块标出相同的 15 bp</text>
+                <text class="detail-during" x="180" y="199">BSD 标记移入，骨架上的重复标记退出</text>
+                <text class="detail-result" x="180" y="199">同源区重叠，只保留一份 15 bp</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </details>
+</figure>
+
+
+<p>载体与 BSD 的两个同源端分别配对成环。图中为便于观察，先演示左端，再演示右端，实际配对没有固定先后顺序。转化后，大肠杆菌修复接头，形成完整的环状质粒。<a target="_blank" rel="noopener" href="https://help.takarabio.com/36168/kb/article/110096/how-does-infusion-cloning-work">Takara Bio 关于 In-Fusion 末端配对与修复的说明</a></p>
+<h2 id="3-转化、培养和验证"><a href="#3-转化、培养和验证" class="headerlink" title="3. 转化、培养和验证"></a>3. 转化、培养和验证</h2><p>实际转化时按所用感受态的说明书设定热激、复苏和培养条件。</p>
+<ol>
+<li>取 <strong>1 µL</strong> 组装反应液，加入冰上解冻的感受态细胞。手写示例用 <strong>20 µL DH5α</strong> 或 <strong>25 µL Stbl3</strong>。</li>
+<li>冰上放置 <strong>20 min</strong>，在 <strong>42 °C 热激 35 s</strong>，随后加入 <strong>200 µL SOC</strong>。</li>
+<li>复苏 <strong>30 min</strong> 后，涂布到与载体细菌筛选条件匹配的选择平板A，过夜培养。手写示例中 DH5α 的复苏和培养温度为 <strong>37 °C</strong>，Stbl3 为 <strong>30 °C</strong>。</li>
+<li>选取 <strong>16个</strong> 菌落（推荐），转移到另一块新的选择平板B上，标记这些菌落。</li>
+<li><strong>菌落 PCR 初筛。</strong> 对同一个单菌落分两组检测，第一组先设计跨越载体与 BSD 的左接头的引物，进行左接头的PCR初筛。挑取菌落，按菌落PCR说明书继续PCR操作。跑完凝胶电泳后，选择有目标条带的菌落进行复筛。</li>
+<li><strong>菌落 PCR 复筛。</strong> 第一组菌落PCR完成的 3 ~ 6 小时后，选择平板B上的菌落应该已经再次生长至肉眼可见白色的菌落，挑取初筛时有目标条带的菌落进行复筛。设计跨越右接头的引物，进行菌落PCR。</li>
+<li><strong>测序确认。</strong> 选取左右两组条带大小均符合预期的候选克隆，测序核对 BSD 序列、插入方向及两侧接头。</li>
+</ol>
+<p><strong>若直接复用构建时用的引物，则可能因为假阳性导致筛选效果不精准。</strong></p>
+<figure class="fusion-demo fusion-check" id="in-fusion-verification" aria-label="同一单菌落的双接头初筛和测序确认">
+  <div class="fusion-flow" role="list" aria-label="克隆验证流程">
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="0 0 220 164" width="220" height="164" role="img" aria-label="从平板上选取一个单菌落">
+        <g class="fusion-dna-bone">
+          <circle class="fusion-dna-rail" cx="104" cy="84" r="59"/>
+          <circle class="fusion-dna-guide" opacity=".5" cx="104" cy="84" r="52"/>
+          <g fill="currentColor" opacity=".76">
+            <circle cx="74" cy="62" r="5"/><circle cx="98" cy="47" r="4"/>
+            <circle cx="92" cy="80" r="4"/><circle cx="69" cy="95" r="4"/>
+            <circle cx="128" cy="106" r="5"/><circle cx="96" cy="118" r="5"/>
+            <circle cx="110" cy="95" r="3.5"/><circle cx="143" cy="84" r="3"/>
+          </g>
+        </g>
+        <g class="fusion-dna-bsd">
+          <circle cx="121" cy="65" r="5.5" fill="currentColor"/>
+          <circle class="fusion-dna-guide" cx="121" cy="65" r="13"/>
+          <path class="fusion-dna-rail" d="M131 55L169 17"/>
+        </g>
+      </svg>
+      <span>挑取单菌落</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="0 0 320 164" width="320" height="164" role="img" aria-label="放大 BSD 两侧。紫色上括线跨左接头，青色下括线跨右接头，分别表示两组菌落 PCR 的检测范围">
+        <g class="fusion-dna-ring">
+          <path class="fusion-dna-bone" d="M20 83H107 M213 83H300"/>
+          <path class="fusion-dna-bsd" d="M107 83H213"/>
+        </g>
+        <text class="fusion-dna-text fusion-dna-count fusion-dna-bsd" x="173" y="72">BSD</text>
+        <g class="fusion-dna-left">
+          <circle cx="107" cy="83" r="5" fill="currentColor"/>
+          <path class="fusion-dna-guide" d="M43 65V49H144V65 M107 49V72"/>
+          <text class="fusion-dna-text fusion-dna-count" x="94" y="37">左接头</text>
+        </g>
+        <g class="fusion-dna-right">
+          <circle cx="213" cy="83" r="5" fill="currentColor"/>
+          <path class="fusion-dna-guide" d="M176 101V117H277V101 M213 94V117"/>
+          <text class="fusion-dna-text fusion-dna-count" x="227" y="142">右接头</text>
+        </g>
+      </svg>
+      <span>两组菌落 PCR 初筛</span>
+    </div>
+    <div class="fusion-panel" role="listitem">
+      <svg viewBox="0 0 220 164" width="220" height="164" role="img" aria-label="测序确认插入片段、方向和两侧接头。峰形仅为示意">
+        <g class="fusion-dna-rail">
+          <path class="fusion-dna-left" d="M26 97C48 97 40 52 51 52S57 97 78 97 M116 97C134 97 129 45 140 45S146 97 163 97"/>
+          <path class="fusion-dna-bsd" d="M47 97C70 97 63 33 74 33S80 97 99 97 M141 97C160 97 157 60 165 60S172 97 191 97"/>
+          <path class="fusion-dna-right" d="M76 97C91 97 88 57 97 57S102 97 117 97"/>
+          <path class="fusion-dna-bone" d="M100 97C113 97 109 41 118 41S123 97 137 97"/>
+        </g>
+        <path class="fusion-dna-ring fusion-dna-bone" d="M29 121H76 M144 121H191"/>
+        <path class="fusion-dna-ring fusion-dna-bsd" d="M76 121H144 M105 114L114 121 105 128"/>
+        <circle class="fusion-dna-left" cx="76" cy="121" r="5" fill="currentColor"/>
+        <circle class="fusion-dna-right" cx="144" cy="121" r="5" fill="currentColor"/>
+      </svg>
+      <span>测序确认</span>
+    </div>
+  </div>
+</figure>
+
+
+
+
+
+
+
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://blog.yediao.dpdns.org">夜雕</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://blog.yediao.dpdns.org/2026/12/11/In-Fusion%20%E5%85%8B%E9%9A%86%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95/">https://blog.yediao.dpdns.org/2026/12/11/In-Fusion%20%E5%85%8B%E9%9A%86%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%88%86%E5%AD%90%E7%94%9F%E7%89%A9%E5%AD%A6/">分子生物学</a><a class="post-meta__tags" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></div><div class="post-share"><div class="social-share" data-image="/img/s1.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/09/10/%E9%85%8D%E7%BD%AE-Let-s-Encrypt-%E9%80%9A%E9%85%8D%E7%AC%A6%EF%BC%88Windows-Apache-win-acme-Cloudflare%EF%BC%89/" title="配置 Let's Encrypt 通配符（Windows + Apache + win-acme + Cloudflare）"><img class="cover" src="/img/s1.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">配置 Let's Encrypt 通配符（Windows + Apache + win-acme + Cloudflare）</div></div><div class="info-2"><div class="info-item-1">最近把 Windows NAS 上的一些 Web 服务重新整理了一遍。 之前很多服务直接通过 HTTP 或公网端口访问，相当于一直“裸奔”。这次决定统一使用： 1234567891011Cloudflare DNS    ↓Let&#x27;s Encrypt    ↓DNS-01 验证    ↓win-acme 自动申请 / 续期    ↓Apache HTTPS    ↓反向代理内部服务  这样不仅可以给现有服务启用 HTTPS，以后增加新的子域名也不需要每次重新申请一张证书。 本文记录 Windows 环境下使用 Apache、win-acme 和 Cloudflare DNS 自动申请及续期 Let’s Encrypt 通配符证书的完整流程。   一、环境示例环境： 1234567891011121314系统：Windows 10 / Windows 11Apache：D:\Server\Apache24Apache 主程序：D:\Server\Apache24\bin\httpd.exewin-acme：D:\Tools\win-acme证书输出目录：D:\Tools\...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/12/30/%E5%88%86%E5%AD%90%E7%94%9F%E7%89%A9%E5%AD%A6%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B/" title="分子生物学实验室基本流程"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-30</div><div class="info-item-2">分子生物学实验室基本流程</div></div><div class="info-2"><div class="info-item-1">本文记录了分子生物学实验室的基本操作流程，包括质粒构建、细菌转化、细胞转染及 PCR 鉴定等步骤。   一、质粒构建与细菌操作1. 设计设计相应效用的质粒，并确立切割、连接方案。（原则：尽量用已有质粒） 2. 摇菌 配比：15ml LB + 30μL AMP（比例 500：1）。 接种：枪头蘸取对应甘油菌（30% 的甘油 + 对应菌）。  3. 提取质粒 公用高速离心机离心成菌沉 10min X 12000g。 LB 培养基倒专属瓶子，加入泡腾片后倒入水道。 根据试剂盒说明书加入P1或E1等试剂，具体看说明书，不同菌有不同处理方式  4. 切割（若有） 确立切割酶的最佳效用时间和活性 Buffer。 体系配比（4x体系）： DNA：XXX ng Buffer：5 × 4 μL 切割酶：4 μL ddH2O：补至 50 μL   PCR 仪培育切割（先根据NEB的数据库设计酶切时长和温度，酶切结束后放入4℃冰箱保存）。  5. 跑胶与胶回收 0.6% &#x2F; 0.8% &#x2F; 1% 琼脂糖凝胶，1.5 μL 染料。💡 跑胶示例   切割回收。（1）取1.5ml或2ml...</div></div></div></a><a class="pagination-related" href="/2026/04/14/%E5%88%86%E5%AD%90%E7%94%9F%E7%89%A9%E5%AD%A6%E4%B8%93%E4%B8%9A%E5%90%8D%E8%AF%8D%E4%B8%AD%E6%97%A5%E8%8B%B1%E5%AF%B9%E7%85%A7%E8%A1%A8/" title="分子生物学专业名词中日英对照表"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-14</div><div class="info-item-2">分子生物学专业名词中日英对照表</div></div><div class="info-2"><div class="info-item-1">化学基团与化学键 (Chemical Groups &amp; Bonds)   中文 (Chinese) 日文 (Japanese) 英文 (English) 关联分子&#x2F;备注    氨基 アミノ基 Amino group 氨基酸骨架、碱基   羧基 カルボキシ基 Carboxyl group 氨基酸骨架   侧链 &#x2F; R基团 側鎖（そくさ） &#x2F; R基 Side chain &#x2F; R group 决定氨基酸特异性   羟基 ヒドロキシ基 &#x2F; 水酸基 Hydroxyl group 丝氨酸、苏氨酸、核糖(3’-OH)   巯基 スルフヒドリル基 &#x2F; チオール基 Sulfhydryl group &#x2F; Thiol group 半胱氨酸   苯基 フェニル基 Phenyl group 苯丙氨酸   咪唑基 イミダゾール基 Imidazole group 组氨酸   胍基 グアニジノ基 Guanidino group 精氨酸   吲哚基 インドール基 Indole group 色氨酸   磷酸基团 リン酸基 Phosphat...</div></div></div></a><a class="pagination-related" href="/2026/01/16/20%E7%A7%8D%E6%B0%A8%E5%9F%BA%E9%85%B8%E7%BB%93%E6%9E%84%E5%92%8C%E5%90%8D%E7%A7%B0%E5%AF%B9%E5%BA%94%E8%A1%A8/" title="20种氨基酸结构和名称对应表"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-16</div><div class="info-item-2">20种氨基酸结构和名称对应表</div></div><div class="info-2"><div class="info-item-1">   氨基酸结构和中日英对照 氨基酸结构和中日英对照 氨基酸结构和中日英对照 氨基酸结构和中日英对照    甘氨酸 (疏水性)グリシンGlycine (Gly&#x2F;G) 丙氨酸 (疏水性)アラニンAlanine (Ala&#x2F;A) 缬氨酸 (疏水性)バリンValine (Val&#x2F;V) 亮氨酸 (疏水性)ロイシンLeucine (Leu&#x2F;L)   异亮氨酸 (疏水性)イソロイシンIsoleucine (Ile&#x2F;I) 脯氨酸 (疏水性)プロリンProline (Pro&#x2F;P) 苯丙氨酸 (疏水性)フェニルアラニンPhenylalanine (Phe&#x2F;F) 色氨酸 (疏水性)トリプトファンTryptophan (Trp&#x2F;W)   甲硫氨酸 (疏水性)メチオニンMethionine (Met&#x2F;M) 丝氨酸 (亲水性)セリンSerine (Ser&#x2F;S) 苏氨酸 (亲水性)トレオニンThreonine (Thr&#x2F;T) 半胱氨酸 (亲水性)システインCysteine (Cys&#x2F;C)  ...</div></div></div></a><a class="pagination-related" href="/2025/08/24/N2%E8%AF%AD%E6%B3%95/" title="N2语法"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-08-24</div><div class="info-item-2">N2语法</div></div><div class="info-2"><div class="info-item-1">从 https://www.mojidict.com/article/GHoSVP09JH 开始的N2语法爬取结果N2语法 1-1 ～際（に）～際（に） →～とき 【硬い言い方】 ……的时候。书面语 ①この整理券は、商品受け取りの際、必要です。 这张排号单在领取商品时需要用到。 ②こちらの会議室をご利用になる際は、受付で必要事項をご記入ください。 使用这间会议室时，请在前台登记必要事项。 ③アメリカの大統領は来日した際に、わたしたちの大学でスピーチを行った。 美国总统访问日本时，在我们大学做了演讲。 名詞ーの・動詞辞書形&#x2F;た形 ＋際（に） ⚠主に行為や出来事を表す動詞（使う・完成するなど）・名詞（搭乗・外出など）につく。公的な場面などで多く使い、日常の普通のことにはあまり使わない。 主要接在表达行为、事件等的动词（使う・完成する）等和名词（搭乗・外出）等后。多用于公共场合等，不太用于日常的普通事情  （ ）際に、家の中で修理をするところがあるかどうか調べておく必要がある。  A いい天気の B 大掃除の C 時間がある B 大掃除の 答案解析： 大扫除的时候，需要检查家...</div></div></div></a><a class="pagination-related" href="/2025/04/02/%E7%94%9F%E7%90%86%E8%8D%AF%E7%90%86%E5%AD%A6%E7%AC%AC%E4%BA%94%E7%AB%A0/" title="生理药理学第五章"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-04-02</div><div class="info-item-2">生理药理学第五章</div></div><div class="info-2"><div class="info-item-1">第五章 胆碱能系统药物第一节 M型胆碱受体激动药和阻断药一、复习几个概念1、激动药 (agonist), 拟XX药。2、拮抗药 (antagonist), 阻断药或抗XX药。 二、胆碱受体激动药● 分类：胆碱脂类 (兴奋M与N受体) 与生物碱类 (兴奋M受体为主)。● N受体激动药：烟碱(尼古丁), 无药用价值。 (一) 胆碱脂类● 带正电荷季铵，亲水性，不宜口服。● 不易被乙酰胆碱酯酶水解。● 激动M受体为主。1、卡巴胆碱: 作用M与N受体、副作用大、仅适用于治疗青光眼。2、贝胆碱: 选择性作用M受体、可用于术后气胀、胃滞留等。3、醋甲胆碱：无选择性、对心脏的副作用大。 （二）生物碱类● 三种天然生物碱：毛果芸香碱、槟榔碱、毒蕈碱。● 不被乙酰胆碱酯酶水解。● 选择性作用于M受体。● 常作为工具药。 1、毛果芸香碱（1）毛果芸香属植物分离的生物碱。（2）溶脂性高。（3）选择性作用于M受体。（4）作用于副交感神经节后纤维支配的效应器M受体。（5）调节平滑肌收缩，特别是眼内平滑肌。（6）可用于滴眼液，缩瞳、降眼压、调节痉挛。（7）其副作用限制它的长期使用。             ...</div></div></div></a><a class="pagination-related" href="/2025/04/13/%E7%94%9F%E7%90%86%E8%8D%AF%E7%90%86%E5%AD%A6%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0/" title="生理药理学第十一章"><img class="cover" src="/img/s1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-04-13</div><div class="info-item-2">生理药理学第十一章</div></div><div class="info-2"><div class="info-item-1">第十一章 镇痛药第一节 阿片受体 (opioid receptors)1、分类● 三种：μ、δ、κ。● 每种有不同的亚型： μ1、 μ2、δ1、 δ2、 δ3、κ1、κ2、κ3。● 均为G蛋白偶联受体。 2、分布 ● 脑、脊髓、外周。 ● 疼痛传入、痛感信号、情绪、呼吸与咳嗽、肠胃关联。 ● 内源性配体：μ受体为内啡肽、δ受体为脑啡肽、κ受体为强啡肽。                      内啡肽                            亮氨酸脑啡肽                                  强啡肽                     阿片受体分布与效应                           第二节 阿片类药物镇痛的作用机制1、阿片类药物● 罂粟科植物罂粟未成熟果浆汁提取物。● 生物碱：吗啡(10%)、可待因(0.5%)、蒂巴因、罂粟碱(1%)。● 吗啡、可待因可激动阿片受体，具有镇痛作用。● 罂粟碱有松弛平滑肌作用。● 阿片类镇痛药包括天然以及合成药物，均具有吗啡的基本结构。                      ...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/%E8%99%B9%E5%92%B2.ico" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="avatar"/></div><div class="author-info-name">夜雕</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">46</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/lf12306"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget" id="currency-converter"><div class="item-headline"><i class="fas fa-exchange-alt"></i><span>货币换算</span></div><div class="currency-converter-container"><iframe src="https://widget.currency.wiki/v3/embed?style=mini-chart&size=small&theme=auto&accent=2563eb&lang=zh-CN&from=JPY&to=CNY&amount=1&lock=0&flags=1&labels=1&swap=1&branding=1&brandinglink=1&symbol=0&format=auto&decimals=4&dropdown=top10&chart=1&chartperiod=7d&width=250&height=260" width="100%" height="200" frameborder="0" style="border-radius: 12px; overflow: hidden;"></iframe></div></div><div class="card-widget card-announcement"><div class="item-headline"><img class="icon-shake fa-shake" src="/img/icon/shizuku.ico"/><span>Announcement</span></div><div class="announcement_content">在不完美的世界中，为那些追求美好的人们应援</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%87%86%E5%A4%87%E7%BA%BF%E6%80%A7%E5%8C%96%E8%BD%BD%E4%BD%93%E5%92%8C%E6%8F%92%E5%85%A5%E7%89%87%E6%AE%B5"><span class="toc-number">1.</span> <span class="toc-text">1. 准备线性化载体和插入片段</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8D%E5%90%91PCR%E7%A4%BA%E4%BE%8B%EF%BC%8820-%C2%B5L-%E8%BD%BD%E4%BD%93%EF%BC%89"><span class="toc-number">1.1.</span> <span class="toc-text">反向PCR示例（20 µL 载体）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E9%85%8D%E5%88%B6-10-%C2%B5L-In-Fusion-%E5%8F%8D%E5%BA%94"><span class="toc-number">2.</span> <span class="toc-text">2. 配制 10 µL In-Fusion 反应</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%BD%AC%E5%8C%96%E3%80%81%E5%9F%B9%E5%85%BB%E5%92%8C%E9%AA%8C%E8%AF%81"><span class="toc-number">3.</span> <span class="toc-text">3. 转化、培养和验证</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/11/In-Fusion%20%E5%85%8B%E9%9A%86%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95/" title="In-Fusion 克隆操作方法">In-Fusion 克隆操作方法</a><time datetime="2026-12-10T17:24:57.000Z" title="Created 2026-12-11 02:24:57">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/10/%E9%85%8D%E7%BD%AE-Let-s-Encrypt-%E9%80%9A%E9%85%8D%E7%AC%A6%EF%BC%88Windows-Apache-win-acme-Cloudflare%EF%BC%89/" title="配置 Let's Encrypt 通配符（Windows + Apache + win-acme + Cloudflare）">配置 Let's Encrypt 通配符（Windows + Apache + win-acme + Cloudflare）</a><time datetime="2026-09-10T08:44:16.000Z" title="Created 2026-09-10 17:44:16">2026-09-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/07/28/2026%E6%96%B0%E6%89%98%E7%A6%8F%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C%E6%8A%80%E5%B7%A7/" title="2026新托福学术写作技巧">2026新托福学术写作技巧</a><time datetime="2026-07-28T12:40:58.000Z" title="Created 2026-07-28 21:40:58">2026-07-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/07/08/%E5%9C%A8%E7%BD%91%E6%98%93%E9%82%AE%E7%AE%B1%E4%B8%AD%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E9%82%AE%E4%BB%B6%E8%BF%BD%E8%B8%AA%E8%84%9A%E6%9C%AC/" title="在网易邮箱中使用自定义邮件追踪脚本">在网易邮箱中使用自定义邮件追踪脚本</a><time datetime="2026-07-08T01:27:45.000Z" title="Created 2026-07-08 10:27:45">2026-07-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/14/%E5%88%86%E5%AD%90%E7%94%9F%E7%89%A9%E5%AD%A6%E4%B8%93%E4%B8%9A%E5%90%8D%E8%AF%8D%E4%B8%AD%E6%97%A5%E8%8B%B1%E5%AF%B9%E7%85%A7%E8%A1%A8/" title="分子生物学专业名词中日英对照表">分子生物学专业名词中日英对照表</a><time datetime="2026-04-14T04:43:56.000Z" title="Created 2026-04-14 13:43:56">2026-04-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 夜雕</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const changeScriptToMath = article => {
+    article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+      const display = /mode=display/.test(el.type)
+      const node = document.createElement(display ? 'div' : 'span')
+      node.textContent = display
+        ? `$$${el.textContent}$$`
+        : `$${el.textContent}$`
+      el.parentNode.replaceChild(node, el)
+    })
+  }
+
+  const loadMathjax = () => {
+    const article = document.getElementById('article-container')
+    if (!article || article.querySelector('.hbe-container')) return
+    changeScriptToMath(article)
+
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            'ui/lazy'
+          ],
+          paths: {
+            // MathJax loads these separately published packages at runtime.
+            'mathjax-newcm': 'https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': 'https://cdn.jsdelivr.net/npm/@mathjax/mathjax-mhchem-font-extension@4.1.3'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          lazyMargin: '200px',
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.typesetClear()
+      MathJax.typesetPromise([ article ])
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  if (window.pjax) loadMathjax()
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadMathjax)
+  else loadMathjax()
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}<\/body><\/html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners and stale content before re-rendering
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      const oldError = item.querySelector('.mermaid-error')
+      if (oldError) oldError.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/currency.js"></script><script src="/js/sweetalert2@11.js"></script><script async data-pjax src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="要搜点什么呢？" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

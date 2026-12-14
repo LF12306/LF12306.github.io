@@ -1,0 +1,917 @@
+.fusion-demo {
+  --ink: #24344a;
+  --muted: #526379;
+  --paper: #f2f6fa;
+  --panel: #fff;
+  --border: #cfd9e5;
+  --bone: #536f90;
+  --flank: #8a98aa;
+  --puro: #b9522c;
+  --bsd: #087c64;
+  --left: #7746b4;
+  --right: #007799;
+  --copy: #1669bd;
+  --duration: 16s;
+  container-type: inline-size;
+  box-sizing: border-box;
+  margin: 1rem 0 1.5rem;
+  padding: .7rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  line-height: 1.35;
+}
+
+[data-theme="dark"] .fusion-demo {
+  --ink: #e4edfa;
+  --muted: #acbdd2;
+  --paper: #202a38;
+  --panel: #192330;
+  --border: #3b4d63;
+  --bone: #a1b9d7;
+  --flank: #7e92ab;
+  --puro: #ffa580;
+  --bsd: #56d3ae;
+  --left: #c3a3ff;
+  --right: #60c9eb;
+  --copy: #61b5ff;
+}
+
+.fusion-demo .fusion-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fusion-demo .fusion-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.fusion-demo .fusion-panel {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  min-width: 0;
+  padding: .4rem .2rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--panel);
+  color: var(--ink);
+  text-align: center;
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.fusion-demo .fusion-panel:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .42rem);
+  width: .44rem;
+  height: .44rem;
+  border: solid var(--muted);
+  border-width: 1.5px 1.5px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.fusion-demo .fusion-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 19rem;
+}
+
+.fusion-demo .fusion-motion > summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .42rem;
+  margin-top: .65rem;
+  padding: .38rem .68rem;
+  border: 1px solid var(--border);
+  border-radius: .46rem;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.fusion-demo .fusion-motion > summary::before,
+.fusion-demo .fusion-motion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fusion-demo .fusion-motion > summary:hover {
+  border-color: var(--copy);
+}
+
+.fusion-demo .fusion-motion > summary:focus-visible {
+  outline: 2px solid var(--copy);
+  outline-offset: 2px;
+}
+
+.fusion-demo .fusion-motion > summary svg {
+  flex: 0 0 1em;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.fusion-demo .fusion-close,
+.fusion-demo .fusion-motion[open] .fusion-play {
+  display: none;
+}
+
+.fusion-demo .fusion-motion[open] .fusion-close {
+  display: inline;
+}
+
+.fusion-demo .fusion-motion:not([open]) .fusion-screen {
+  display: none;
+}
+
+.fusion-demo .fusion-screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  margin-top: .55rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .64rem;
+  background: var(--panel);
+}
+
+.fusion-demo .fusion-screen > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 34rem;
+}
+
+.fusion-demo .fusion-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  gap: .55rem;
+  padding: .45rem .65rem;
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+}
+
+.fusion-controls button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.fusion-controls .fusion-toggle {
+  background: var(--copy);
+  color: var(--panel);
+  fill: currentColor;
+}
+
+.fusion-controls button svg { width: 20px; height: 20px; }
+.fusion-controls .is-playing .fusion-play-icon,
+.fusion-controls .fusion-toggle:not(.is-playing) .fusion-pause-icon { display: none; }
+
+.fusion-controls button:hover { box-shadow: 0 0 0 2px var(--border); }
+.fusion-controls :focus-visible {
+  outline: 2px solid var(--copy);
+  outline-offset: 2px;
+}
+
+.fusion-controls input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--copy);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.fusion-time {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Standalone selectors also match the cloned elements inside SVG use instances. */
+.fusion-dna-bone { color: var(--bone); }
+.fusion-dna-flank { color: var(--flank); }
+.fusion-dna-puro { color: var(--puro); }
+.fusion-dna-bsd { color: var(--bsd); }
+.fusion-dna-left { color: var(--left); }
+.fusion-dna-right { color: var(--right); }
+.fusion-dna-copy { color: var(--copy); }
+
+.fusion-dna-rail,
+.fusion-dna-ring,
+.fusion-dna-guide {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fusion-dna-ring { stroke-width: 5; }
+.fusion-dna-rail { stroke-width: 3.8; }
+.fusion-dna-guide { stroke-width: 1.5; }
+
+.fusion-dna-text {
+  fill: currentColor;
+  font-size: 15px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+.fusion-dna-end {
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.fusion-dna-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.fusion-dna-count {
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.fusion-demo .phase-first,
+.fusion-demo .phase-middle,
+.fusion-demo .phase-second,
+.fusion-demo .phase-result {
+  opacity: 0;
+}
+
+.fusion-demo .fusion-motion[open] .phase-start {
+  animation: fusion-start var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .phase-first {
+  animation: fusion-first var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .phase-middle {
+  animation: fusion-middle var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .phase-second {
+  animation: fusion-second var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .phase-result {
+  animation: fusion-result var(--duration) ease-in-out forwards;
+}
+
+/* Keep the final product on screen until replay. */
+@keyframes fusion-start {
+  0%, 12% { opacity: 1; }
+  17%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-first {
+  0%, 12%, 49%, 100% { opacity: 0; }
+  17%, 44% { opacity: 1; }
+}
+
+@keyframes fusion-middle {
+  0%, 12% { opacity: 0; }
+  17%, 77% { opacity: 1; translate: 0 0; }
+  83%, 100% { opacity: 0; translate: 0 -164px; }
+}
+
+@keyframes fusion-second {
+  0%, 44% { opacity: 0; }
+  49%, 77% { opacity: 1; translate: 0 0; }
+  83%, 100% { opacity: 0; translate: 0 -164px; }
+}
+
+@keyframes fusion-result {
+  0%, 77% { opacity: 0; translate: 0 164px; }
+  83%, 100% { opacity: 1; translate: 0 0; }
+}
+
+/* The thermometer marks denaturation, including the start of the next PCR cycle. */
+.fusion-demo .fusion-motion[open] .fusion-heat {
+  color: #e75c46;
+  scale: .82;
+  animation: fusion-vector-heat var(--duration) linear forwards;
+}
+
+.fusion-insert .fusion-motion[open] .fusion-heat {
+  animation-name: fusion-insert-heat;
+}
+
+@keyframes fusion-vector-heat {
+  0%, 9%, 24%, 47%, 68%, 100% { opacity: 0; }
+  12%, 19%, 51%, 63% { opacity: 1; }
+}
+
+@keyframes fusion-insert-heat {
+  0%, 4%, 15%, 36%, 48%, 69%, 81%, 100% { opacity: 0; }
+  6%, 12%, 39%, 45%, 72%, 77% { opacity: 1; }
+}
+
+/* Each pair starts on the same centerline. Rotate the Puro segment independently of the labels. */
+.fusion-demo .fusion-motion[open] .vector-template,
+.fusion-demo .fusion-motion[open] .insert-template {
+  --offset: calc(80px * var(--side));
+  transform-origin: 180px 100px;
+  animation: fusion-open-template var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .vector-region {
+  transform-origin: 180px 100px;
+  animation: fusion-rotate-puro var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .strand-direction {
+  animation: fusion-vector-direction var(--duration) ease-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .vector-copy {
+  stroke-dasharray: 100;
+  animation: fusion-vector-copy var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .vector-tip {
+  animation: fusion-vector-tip var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .vector-cycles {
+  animation: fusion-vector-cycles var(--duration) linear forwards;
+}
+
+/* Keep the two copies on screen through alignment and color the ends in place. */
+#in-fusion-ipcr .fusion-motion[open] .phase-middle {
+  animation-name: fusion-vector-scene;
+}
+
+#in-fusion-ipcr .fusion-motion[open] .phase-result {
+  animation-name: fusion-vector-colors;
+}
+
+.fusion-demo .fusion-motion[open] .vector-daughter {
+  --turn: calc(90deg * var(--side));
+  --travel: calc(-129px * var(--side));
+  transform-origin: calc(180px - var(--travel)) 99px;
+  animation: fusion-align-copies var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .vector-end {
+  animation: fusion-copy-polarity var(--duration) ease-in-out forwards;
+}
+
+@keyframes fusion-vector-scene {
+  0%, 12% { opacity: 0; }
+  17%, 100% { opacity: 1; }
+}
+
+@keyframes fusion-open-template {
+  0%, 16% { transform: translateX(0); }
+  25%, 52% { transform: translateX(var(--offset)); }
+  65%, 100% { transform: translateX(calc(52px * var(--side))) scale(.67); }
+  0%, 70% { opacity: 1; }
+  74%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-rotate-puro {
+  0%, 16% { transform: rotate(0deg); }
+  25%, 100% { transform: rotate(calc(-90deg * var(--side))); }
+}
+
+@keyframes fusion-vector-direction {
+  0%, 22% { opacity: 0; }
+  25%, 100% { opacity: 1; }
+}
+
+@keyframes fusion-vector-tip {
+  0%, 28%, 35%, 100% { opacity: 0; }
+  30%, 34% { opacity: 1; }
+}
+
+@keyframes fusion-vector-copy {
+  0%, 24% { translate: -6px -11px; opacity: 0; }
+  30%, 100% { translate: 0 0; opacity: 1; }
+  0%, 34% { stroke-dashoffset: 90; }
+  48%, 100% { stroke-dashoffset: 0; }
+  0%, 51% {
+    d: path("M151.6 48.4 C123 19.9 77 19.9 48.4 48.4 C19.9 77 19.9 123 48.4 151.6 C77 180.1 127 180 156 147");
+  }
+  56% {
+    d: path("M101 16 C79 19 61 28 45 47 C16 80 16 120 45 153 C61 172 79 181 101 184");
+  }
+  63% {
+    d: path("M57 18 C39 32 35 53 38 73 C40 89 42 111 39 129 C36 149 41 169 57 182");
+  }
+  67%, 79% {
+    d: path("M51 24 C51 39 51 55 51 74 C51 90 51 110 51 124 C51 141 51 158 51 174");
+    animation-timing-function: ease-in-out;
+  }
+  84%, 100% {
+    d: path("M51 -29 C51 0 51 30 51 56 C51 85 51 113 51 142 C51 170 51 198 51 227");
+  }
+}
+
+.fusion-demo .vector-straight { display: none; }
+
+/* Browsers without path interpolation exchange the released arcs for straight strands. */
+@supports not (d: path("M0 0H1")) {
+  .fusion-demo .fusion-motion[open] .vector-copy {
+    transform-origin: 27px 100px;
+    animation-name: fusion-vector-copy, fusion-vector-release;
+  }
+
+  @keyframes fusion-vector-release {
+    0%, 51% { transform: none; }
+    63% { transform: scaleX(.36); stroke-width: 6; opacity: 1; }
+    67%, 100% { transform: translateX(24px) scaleX(.05); opacity: 0; }
+  }
+
+  .fusion-demo .fusion-motion[open] .vector-straight {
+    display: inline;
+    animation: fusion-straight-copy var(--duration) ease-in-out forwards;
+  }
+
+  @keyframes fusion-straight-copy {
+    0%, 63% { opacity: 0; }
+    67%, 100% { opacity: 1; }
+    0%, 79% { transform: scaleY(calc(75 / 128)); }
+    84%, 100% { transform: none; }
+  }
+}
+
+@keyframes fusion-vector-cycles {
+  0%, 64%, 74%, 100% { opacity: 0; }
+  67%, 70% { opacity: 1; }
+}
+
+/* Both primers started at the top. Opposite quarter turns put the two 5′ ends on opposite sides. */
+@keyframes fusion-align-copies {
+  0%, 74% { transform: translate(0, 0) rotate(0deg); }
+  79% { transform: translate(calc(-64px * var(--side)), calc(-22px * var(--side))) rotate(var(--turn)); }
+  84% { transform: translate(var(--travel), calc(-28px * var(--side))) rotate(var(--turn)); }
+  87%, 100% { transform: translate(var(--travel), calc(-8px * var(--side))) rotate(var(--turn)); }
+}
+
+/* Counter-rotate the labels around their own anchors as the strands turn. */
+@keyframes fusion-copy-polarity {
+  0%, 64% { opacity: 0; }
+  67%, 100% { opacity: 1; }
+  0%, 74% { transform: translate(calc(19px * var(--side)), calc(75px * var(--end))) rotate(0deg); }
+  79% { transform: translate(0, calc(93px * var(--end))) rotate(calc(-1 * var(--turn))); }
+  84%, 100% { transform: translate(-2px, calc(146px * var(--end))) rotate(calc(-1 * var(--turn))); }
+}
+
+@keyframes fusion-vector-colors {
+  0%, 87% { opacity: 0; }
+  89%, 100% { opacity: 1; }
+}
+
+.fusion-demo.fusion-insert { --duration: 22s; }
+
+.fusion-insert .fusion-motion[open] .phase-start {
+  animation-name: fusion-donor-start;
+}
+
+.fusion-demo .fusion-motion[open] .insert-template {
+  animation-name: fusion-open-donor;
+}
+
+.fusion-insert .fusion-motion[open] .strand-direction {
+  animation-name: fusion-insert-direction;
+}
+
+@keyframes fusion-donor-start {
+  0%, 5% { opacity: 1; }
+  7%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-open-donor {
+  0%, 4% { transform: translateX(0); opacity: 0; }
+  7% { transform: translateX(0); opacity: 1; }
+  12%, 16% { transform: translateX(var(--offset)); opacity: 1; }
+  19%, 100% { transform: translateX(var(--offset)); opacity: 0; }
+}
+
+@keyframes fusion-insert-direction {
+  0%, 10% { opacity: 0; }
+  12%, 100% { opacity: 1; }
+}
+
+.fusion-demo .fusion-motion[open] .insert-window {
+  transform-origin: 180px 99px;
+  animation: fusion-insert-window var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-copy {
+  animation: fusion-insert-copy var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-tail {
+  animation: fusion-insert-tail var(--duration) ease-in-out forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-round-two .insert-tail {
+  animation-name: fusion-second-tail;
+}
+
+.fusion-demo .fusion-motion[open] .insert-round-one {
+  animation: fusion-insert-round-one var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-round-two {
+  animation: fusion-insert-round-two var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-round-two > text {
+  animation: fusion-second-label var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-lengths {
+  animation: fusion-insert-lengths var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-tip {
+  animation: fusion-insert-tip var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-extension,
+.fusion-demo .fusion-motion[open] .tail-extension {
+  stroke-dasharray: 100;
+  animation: fusion-insert-extension var(--duration) linear forwards;
+}
+
+.fusion-demo .fusion-motion[open] .insert-round-two .insert-extension {
+  animation-name: fusion-insert-second-extension;
+}
+
+.fusion-demo .fusion-motion[open] .tail-extension {
+  animation-name: fusion-tail-extension;
+}
+
+/* Fade the original strands in place, keeping the released copies in view. */
+@keyframes fusion-insert-window {
+  0%, 17% { transform: scale(.28, .7); opacity: 0; }
+  20%, 40% { transform: none; opacity: .79; }
+  46%, 100% { transform: none; opacity: 0; }
+}
+
+@keyframes fusion-insert-copy {
+  0%, 18% { translate: 0 calc(20px * var(--direction)); opacity: 0; }
+  24%, 39% { translate: 0 0; opacity: 1; }
+  47%, 72% { translate: 0 calc(10px * var(--direction)); opacity: 1; }
+  78%, 100% { translate: 0 calc(42px * var(--direction)); opacity: 0; }
+}
+
+@keyframes fusion-insert-tail {
+  0%, 39% { transform: rotate(-20deg); }
+  47%, 100% { transform: none; }
+}
+
+@keyframes fusion-second-tail {
+  0%, 72% { transform: rotate(-20deg); }
+  77%, 100% { transform: none; }
+}
+
+@keyframes fusion-insert-round-one {
+  0%, 16%, 40%, 100% { opacity: 0; }
+  20%, 37% { opacity: 1; }
+}
+
+@keyframes fusion-insert-lengths {
+  0%, 21%, 38%, 100% { opacity: 0; }
+  24%, 35% { opacity: 1; }
+}
+
+@keyframes fusion-insert-tip {
+  0%, 22%, 30%, 100% { opacity: 0; }
+  24%, 28% { opacity: 1; }
+}
+
+@keyframes fusion-insert-extension {
+  0%, 29% { stroke-dashoffset: 100; }
+  37%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fusion-insert-round-two {
+  0%, 48% { opacity: 0; }
+  51%, 100% { opacity: 1; }
+}
+
+@keyframes fusion-second-label {
+  0%, 70% { opacity: 1; }
+  73%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-insert-second-extension {
+  0%, 53% { stroke-dashoffset: 100; }
+  64%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fusion-tail-extension {
+  0%, 64% { stroke-dashoffset: 100; }
+  70%, 100% { stroke-dashoffset: 0; }
+}
+
+.fusion-demo.fusion-assembly {
+  --duration: 30s;
+  /* The close-ups start at 18% and 54% of the main timeline. */
+  --detail-start: calc(var(--duration) * .18);
+  --detail-cycle: calc(var(--duration) * .36);
+}
+
+.fusion-tipped {
+  marker-start: url(#fusion-left-dot);
+  marker-end: url(#fusion-right-dot);
+}
+
+#fusion-input-labels text { font-size: 18px; }
+.fusion-assembly .assembly-arc { display: none; }
+.assembly-map, .assembly-detail {
+  opacity: 0;
+  transform-origin: 180px 110px;
+}
+
+.fusion-assembly .fusion-motion[open] :is(
+  .assembly-input, .assembly-mix, .mix-drop, .assembly-map, .assembly-bend,
+  .assembly-dock, .assembly-left, .assembly-right, .assembly-label,
+  .assembly-focus, .assembly-repair, .detail-left, .detail-right, .detail-geometry,
+  .detail-accent
+) {
+  animation: var(--motion) var(--duration) ease-in-out both;
+}
+
+.assembly-input { --motion: fusion-materials; }
+.assembly-mix { --motion: fusion-reagent; }
+.mix-drop { --motion: fusion-mix-drop; }
+.assembly-map { --motion: fusion-map; }
+.assembly-bend { --motion: fusion-bend; }
+.assembly-dock {
+  --motion: fusion-dock;
+  transform-origin: 156px 64.12px;
+}
+.assembly-left { --motion: fusion-contact-left; }
+.assembly-right { --motion: fusion-contact-right; }
+.assembly-label { --motion: fusion-insert-label; }
+.assembly-repair { --motion: fusion-host; }
+.assembly-focus.fusion-dna-left { --motion: fusion-focus-left; }
+.assembly-focus.fusion-dna-right { --motion: fusion-focus-right; }
+.detail-left { --motion: fusion-side-left; }
+.detail-right { --motion: fusion-side-right; }
+.detail-accent { --motion: fusion-accent; }
+.detail-geometry { --motion: fusion-mirror; transform-origin: 180px 110px; }
+
+@keyframes fusion-materials {
+  0%, 6% { opacity: 1; }
+  8%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-reagent {
+  0%, 5% { opacity: 1; }
+  7%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-mix-drop {
+  0%, 1% { transform: translateY(0); opacity: 1; }
+  6%, 100% { transform: translateY(69px); opacity: 0; }
+}
+
+/* Pan each junction to (180,110) as the map grows to four times its size. */
+@keyframes fusion-map {
+  0%, 6% { opacity: 0; }
+  8%, 21%, 49%, 57%, 85%, 100% { opacity: 1; }
+  24%, 46%, 60%, 82% { opacity: 0; }
+  0%, 20%, 50%, 56%, 86%, 100% { transform: none; }
+  24%, 46% { transform: translate(96px, 200px) scale(4); }
+  60%, 82% { transform: translate(-96px, 200px) scale(4); }
+}
+
+@keyframes fusion-focus-left {
+  0%, 17%, 23%, 100% { opacity: 0; }
+  19%, 21% { opacity: 1; }
+}
+
+@keyframes fusion-focus-right {
+  0%, 53%, 59%, 100% { opacity: 0; }
+  55%, 57% { opacity: 1; }
+}
+
+/* Four cubics progress from a line through a semicircle to the open plasmid. */
+@keyframes fusion-bend {
+  0%, 8% {
+    d: path("M30 132 C55 132 80 132 105 132 C130 132 155 132 180 132 C205 132 230 132 255 132 C280 132 305 132 330 132");
+    animation-timing-function: ease-in;
+  }
+  12% {
+    d: path("M72 88 C72 116.64 83.38 144.11 103.63 164.37 C123.89 184.62 151.36 196 180 196 C208.64 196 236.11 184.62 256.37 164.37 C276.62 144.11 288 116.64 288 88");
+    animation-timing-function: ease-out;
+  }
+  16%, 100% {
+    d: path("M156 64.12 C122.94 75.81 103.11 109.61 109.04 144.18 C114.97 178.74 144.93 204 180 204 C215.07 204 245.03 178.74 250.96 144.18 C256.89 109.61 237.06 75.81 204 64.12");
+  }
+}
+
+/* Keep each pair visibly separate until its own close-up. */
+@keyframes fusion-dock {
+  0%, 8% { transform: translate(4px, 4px) rotate(0deg) scale(.8333); }
+  16% { transform: translate(-9px, -21px) rotate(-38deg) scale(1); }
+  19%, 24% { transform: translate(-4px, -13px) rotate(-38deg) scale(1); }
+  40%, 50% { transform: rotate(-38deg); }
+  55%, 60% { transform: rotate(-16deg); }
+  76%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes fusion-insert-label {
+  0%, 16%, 21%, 49%, 57%, 85% { opacity: 0; }
+  18%, 20%, 50%, 56%, 86%, 100% { opacity: 1; }
+}
+
+@keyframes fusion-contact-left {
+  0%, 49%, 57%, 85% { opacity: 0; }
+  50.5%, 56%, 86%, 100% { opacity: 1; }
+}
+
+@keyframes fusion-contact-right {
+  0%, 85% { opacity: 0; }
+  86.5%, 100% { opacity: 1; }
+}
+
+@keyframes fusion-host {
+  0%, 89%, 99%, 100% { opacity: 0; }
+  91%, 97% { opacity: 1; }
+}
+
+@keyframes fusion-side-left {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-side-right {
+  0%, 50% { opacity: 0; }
+  51%, 100% { opacity: 1; }
+}
+
+@keyframes fusion-mirror {
+  0%, 50% { transform: scaleX(1); }
+  51%, 100% { transform: scaleX(-1); }
+}
+
+/* Repeat a single detail sequence. Mirror only the diagram, keeping labels upright. */
+.fusion-assembly .fusion-motion[open] :is(
+  .assembly-detail, .detail-in, .detail-out, .detail-arrow, .detail-slot,
+  .detail-before, .detail-during, .detail-result, .detail-labels
+) {
+  animation: var(--motion) var(--detail-cycle) ease-in-out var(--detail-start) 2 both;
+}
+
+.assembly-detail { --motion: fusion-detail; }
+.detail-labels { --motion: fusion-detail-labels; }
+.detail-in { --motion: fusion-enter; }
+.detail-out { --motion: fusion-exit; transform-origin: 180px 124px; }
+.detail-arrow { --motion: fusion-arrows; }
+.detail-slot { --motion: fusion-slot; }
+.detail-before { --motion: fusion-before; }
+.detail-during { --motion: fusion-during; }
+.detail-result { --motion: fusion-result-label; }
+
+@keyframes fusion-accent {
+  0%, 50% { color: var(--left); }
+  51%, 100% { color: var(--right); }
+}
+
+@keyframes fusion-detail {
+  0%, 8%, 87%, 100% { opacity: 0; transform: scale(.4); }
+  17%, 77% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fusion-detail-labels {
+  0%, 14%, 81%, 100% { opacity: 0; }
+  18%, 77% { opacity: 1; }
+}
+
+@keyframes fusion-arrows {
+  0%, 20%, 34%, 100% { opacity: 0; }
+  24%, 30% { opacity: .85; }
+}
+
+@keyframes fusion-slot {
+  0%, 36%, 57%, 100% { opacity: 0; }
+  44%, 51% { opacity: .65; }
+}
+
+@keyframes fusion-enter {
+  0%, 32% { transform: translateY(0); }
+  54%, 100% { transform: translateY(56px); }
+}
+
+@keyframes fusion-exit {
+  0%, 42% { transform: none; opacity: .7; }
+  50% { transform: translate(10px, 34px) rotate(7deg); opacity: .64; }
+  60%, 100% { transform: translate(40px, 49px) rotate(10deg); opacity: 0; }
+}
+
+@keyframes fusion-before {
+  0%, 29% { opacity: 1; }
+  32%, 100% { opacity: 0; }
+}
+
+@keyframes fusion-during {
+  0%, 32%, 58%, 100% { opacity: 0; }
+  35%, 55% { opacity: 1; }
+}
+
+@keyframes fusion-result-label {
+  0%, 58% { opacity: 0; }
+  62%, 100% { opacity: 1; }
+}
+
+@supports not (d: path("M0 0H1")) {
+  .fusion-assembly .assembly-bend { --motion: fusion-fold-line; }
+  .fusion-assembly .fusion-motion[open] .assembly-arc {
+    display: inline;
+    animation: fusion-fold-arc var(--duration) ease-in-out forwards;
+  }
+
+  @keyframes fusion-fold-line {
+    0%, 9% { opacity: 1; }
+    15%, 100% { opacity: 0; }
+  }
+
+  @keyframes fusion-fold-arc {
+    0%, 9% { opacity: 0; }
+    15%, 100% { opacity: 1; }
+  }
+}
+
+@container (width > 33rem) {
+  .fusion-check .fusion-flow {
+    grid-template-columns: 1fr 1.45fr 1fr;
+  }
+}
+
+@container (max-width: 33rem) {
+  .fusion-demo .fusion-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fusion-demo .fusion-panel svg {
+    max-width: 14.5rem;
+  }
+
+  .fusion-check .fusion-panel svg {
+    max-width: 11rem;
+  }
+
+  .fusion-check .fusion-panel:nth-child(2) svg,
+  .fusion-assembly .fusion-panel svg {
+    max-width: 18rem;
+  }
+
+  .fusion-demo .fusion-panel:not(:last-child)::after {
+    top: calc(100% + .35rem);
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
+/* Leave room for the blog's floating toolbar on small screens. */
+@media (max-width: 520px) {
+  #article-container .fusion-demo .fusion-screen {
+    margin-inline: -.45rem 1rem;
+  }
+
+  .fusion-demo .fusion-controls:not([hidden]) {
+    gap: .35rem;
+    padding-inline: .35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-demo .fusion-motion:not(:has(.fusion-controls)) { display: none; }
+}
